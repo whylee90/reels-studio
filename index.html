@@ -1188,8 +1188,16 @@ function select(sel) {
     else if (sel.kind === 'clip') switchTab('media');
   }
   syncPanels();
+  renderClipList();
+  renderAudioList();
   render();
   highlightBlocks();
+  if (sel && sel.kind === 'clip') {
+    const ed = $('#clipEditor');
+    if (ed && !ed.classList.contains('hidden')) {
+      setTimeout(() => { try { ed.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }, 30);
+    }
+  }
 }
 
 function syncEmptyHint() {
