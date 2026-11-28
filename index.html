@@ -258,6 +258,25 @@ input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}
 .modal-card h3{margin:0 0 6px;font-size:15px}
 .modal-card p{margin:0 0 14px;font-size:11.5px;color:var(--dim);line-height:1.6}
 
+/* ---------- upgrade: option chips / transitions ---------- */
+.opt-grid{display:grid;gap:5px}
+.opt-grid.g2{grid-template-columns:1fr 1fr}
+.opt-grid.g3{grid-template-columns:repeat(3,1fr)}
+.opt-grid.g4{grid-template-columns:repeat(4,1fr)}
+.opt{min-height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--dim);
+  padding:4px 5px;text-align:center;line-height:1.2;letter-spacing:-.2px;transition:.12s;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt:active{transform:scale(.97)}
+.opt.on{border-color:var(--acc);background:rgba(124,92,255,.18);color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(124,92,255,.45)}
+.tlclip-mk{position:absolute;left:0;top:0;bottom:0;width:13px;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,rgba(124,92,255,.9),rgba(124,92,255,0))}
+.cbadge{display:inline-block;font-size:9px;padding:1px 4px;border-radius:4px;margin-right:3px;
+  background:rgba(124,92,255,.2);color:#c7b9ff;font-weight:600}
+.cbadge.f{background:rgba(34,211,238,.16);color:#8ce3f3}
+.cbadge.m{background:rgba(52,211,153,.16);color:#7ee0b8}
+
 /* desktop */
 @media(min-width:960px){
   body{font-size:13px}
@@ -377,7 +396,32 @@ input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}
             <button class="btn sm" id="clipMoveUp">◀ 앞으로</button>
             <button class="btn sm" id="clipMoveDown">뒤로 ▶</button>
           </div>
-          <div class="row">
+          <div class="section-title">전환효과 <span style="color:var(--dim2);font-weight:400">이 클립이 시작할 때</span></div>
+          <div class="opt-grid g3" id="trGrid"></div>
+          <label class="field" style="margin-top:8px"><span>전환 길이 <b id="trDurV">0.50</b>초</span>
+            <input type="range" id="trDur" min="0.15" max="1.5" step="0.05" value="0.5"></label>
+          <div class="hint" style="margin-top:0;margin-bottom:4px">앞 클립과 이어지는 지점에만 적용됩니다. 첫 클립은 영향이 없어요.</div>
+
+          <div class="section-title">색보정 · 필터</div>
+          <div class="opt-grid g3" id="filterGrid"></div>
+          <label class="field" style="margin-top:9px"><span>밝기 <b id="cbBrightV">0</b></span>
+            <input type="range" id="cbBright" min="-50" max="50" step="1" value="0"></label>
+          <label class="field"><span>대비 <b id="cbContrastV">0</b></span>
+            <input type="range" id="cbContrast" min="-50" max="50" step="1" value="0"></label>
+          <label class="field"><span>채도 <b id="cbSatV">0</b></span>
+            <input type="range" id="cbSat" min="-50" max="50" step="1" value="0"></label>
+          <div class="row tight">
+            <button class="btn sm" id="cbReset">색보정 초기화</button>
+            <button class="btn sm" id="cbToAll">전체 클립에 적용</button>
+          </div>
+
+          <div class="section-title">모션 효과 (켄 번즈)</div>
+          <div class="opt-grid g3" id="motionGrid"></div>
+          <label class="field" style="margin-top:9px"><span>모션 강도 <b id="motionAmtV">60</b>%</span>
+            <input type="range" id="motionAmt" min="10" max="100" step="5" value="60"></label>
+          <div class="hint" style="margin-top:0">사진 클립에 주면 정지 화면이 살아나요. 미리보기와 내보내기가 똑같이 적용됩니다.</div>
+
+          <div class="row" style="margin-top:12px">
             <button class="btn sm" id="clipSplit">✂︎ 재생헤드에서 분할</button>
             <button class="btn sm danger" id="clipDelete">삭제</button>
           </div>
@@ -438,6 +482,10 @@ input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}
           </div>
           <div class="section-title">스타일 프리셋</div>
           <div class="presets" id="txPresets"></div>
+          <div class="section-title">등장 애니메이션</div>
+          <div class="opt-grid g4" id="txAnimGrid"></div>
+          <label class="field" style="margin-top:9px"><span>애니메이션 길이 <b id="txAnimDurV">0.40</b>초</span>
+            <input type="range" id="txAnimDur" min="0.1" max="1.5" step="0.05" value="0.4"></label>
           <div class="row" style="margin-top:10px">
             <button class="btn" id="btnApplyAll" style="flex:1">전체 자막에 일괄 적용</button>
             <button class="btn danger" id="btnTxDel">삭제</button>
@@ -826,12 +874,15 @@ function textMetrics(o) {
   return { lines, widths, w: Math.max(1, ...widths), h: lh * lines.length, lh };
 }
 
-function drawText(g, o, alpha = 1) {
+function drawText(g, o, opt = {}) {
   const m = textMetrics(o);
-  const cx = o.x * W, cy = o.y * H;
-  const a = (o.opacity == null ? 1 : o.opacity) * alpha;
+  const aMul = opt.a == null ? 1 : opt.a;
+  const sc = opt.scale == null ? 1 : opt.scale;
+  const cx = o.x * W, cy = o.y * H + (opt.dy || 0);
+  const a = (o.opacity == null ? 1 : o.opacity) * aMul;
   if (a <= 0.01) return;
   g.save();
+  if (sc !== 1) { g.translate(cx, cy); g.scale(sc, sc); g.translate(-cx, -cy); }
   if (o.bg) {
     const padX = o.size * 0.36, padY = o.size * 0.2;
     g.globalAlpha = a * (o.bgOpa == null ? 0.55 : o.bgOpa);
@@ -889,17 +940,214 @@ function drawCover(g, media, mw, mh) {
   g.drawImage(media, (W - w) / 2, (H - h) / 2, w, h);
 }
 
+/* ============ upgrade: transitions / filters / motion ============ */
+const TRANSITIONS = [
+  { id: 'none', label: '없음' },
+  { id: 'fade', label: '페이드' },
+  { id: 'dissolve', label: '디졸브' },
+  { id: 'slideL', label: '← 슬라이드' },
+  { id: 'slideR', label: '슬라이드 →' },
+  { id: 'zoom', label: '줌 인' }
+];
+const TR_NAME = {}; TRANSITIONS.forEach(t => TR_NAME[t.id] = t.label);
+
+const FILTER_PRESETS = [
+  { id: 'none', label: '원본', b: 1, c: 1, s: 1, extra: '' },
+  { id: 'cinematic', label: '시네마틱', b: 0.98, c: 1.14, s: 0.92, extra: 'sepia(0.14)' },
+  { id: 'warm', label: '따뜻하게', b: 1.04, c: 1.04, s: 1.14, extra: 'sepia(0.22)' },
+  { id: 'cool', label: '차갑게', b: 1.01, c: 1.06, s: 1.04, extra: 'hue-rotate(-10deg)' },
+  { id: 'mono', label: '흑백', b: 1.02, c: 1.08, s: 1, extra: 'grayscale(1)' },
+  { id: 'punch', label: '고대비', b: 1.02, c: 1.32, s: 1.12, extra: '' }
+];
+const FILTER_NAME = {}; FILTER_PRESETS.forEach(f => FILTER_NAME[f.id] = f.label);
+const FILTER_MAP = {}; FILTER_PRESETS.forEach(f => FILTER_MAP[f.id] = f);
+
+const MOTIONS = [
+  { id: 'none', label: '없음' },
+  { id: 'zoomIn', label: '천천히 확대' },
+  { id: 'zoomOut', label: '천천히 축소' },
+  { id: 'panLR', label: '좌 → 우 팬' },
+  { id: 'panRL', label: '우 → 좌 팬' },
+  { id: 'panUD', label: '위 → 아래 팬' }
+];
+const MOTION_NAME = {}; MOTIONS.forEach(m => MOTION_NAME[m.id] = m.label);
+
+const TX_ANIMS = [
+  { id: 'none', label: '없음' },
+  { id: 'fade', label: '페이드 인' },
+  { id: 'pop', label: '팝 인' },
+  { id: 'slideUp', label: '위로 슬라이드' },
+  { id: 'zoomIn', label: '줌 인' }
+];
+const ANIM_NAME = {}; TX_ANIMS.forEach(a => ANIM_NAME[a.id] = a.label);
+
+const CANVAS_FILTER_OK = (() => {
+  try { const c = document.createElement('canvas').getContext('2d'); return typeof c.filter === 'string'; }
+  catch (e) { return false; }
+})();
+
+/* 한 클립의 업그레이드 속성 기본값 (전환·색보정·모션) */
+function clipFxOf(c) {
+  return {
+    tr: c.tr || 'none', trDur: c.trDur == null ? 0.5 : c.trDur,
+    filter: c.filter || 'none', bright: c.bright || 0,
+    contrast: c.contrast || 0, sat: c.sat || 0,
+    motion: c.motion || 'none', motionAmt: c.motionAmt == null ? 60 : c.motionAmt
+  };
+}
+function applyClipFx(clip, c) { Object.assign(clip, clipFxOf(c)); }
+
+function clipGradeCss(c) {
+  const base = FILTER_MAP[c.filter] || FILTER_MAP.none;
+  const b = clamp(1 + (c.bright || 0) / 100, 0.2, 2.5) * base.b;
+  const ct = clamp(1 + (c.contrast || 0) / 100, 0, 3) * base.c;
+  const s = clamp(1 + (c.sat || 0) / 100, 0, 2.5) * base.s;
+  let out = 'brightness(' + b.toFixed(3) + ') contrast(' + ct.toFixed(3) + ') saturate(' + s.toFixed(3) + ')';
+  if (base.extra) out += ' ' + base.extra;
+  return out;
+}
+
+function motionParams(c, localTime) {
+  const type = c.motion || 'none';
+  const amt = clamp((c.motionAmt == null ? 60 : c.motionAmt) / 100, 0.05, 1);
+  const dur = Math.max(0.2, c.dur || 1);
+  let p = clamp(localTime / dur, 0, 1);
+  p = p * p * (3 - 2 * p);
+  let scale = 1;
+  if (type === 'zoomIn') scale = 1 + 0.24 * amt * p;
+  else if (type === 'zoomOut') scale = 1 + 0.24 * amt * (1 - p);
+  else if (type === 'panLR' || type === 'panRL' || type === 'panUD') scale = 1 + 0.18 * amt;
+  return { type, p, scale };
+}
+
+/* draws one clip's frame with its motion applied; returns false if no frame ready */
+function drawClipFrame(g, c, localTime) {
+  let media = null, mw = 0, mh = 0;
+  if (c.type === 'video') {
+    if (!c.el || c.el.readyState < 2) return false;
+    media = c.el; mw = c.el.videoWidth; mh = c.el.videoHeight;
+  } else if (c.type === 'image') {
+    if (!c.img || !c.img.complete || !c.img.naturalWidth) return false;
+    media = c.img; mw = c.img.naturalWidth; mh = c.img.naturalHeight;
+  }
+  if (!mw || !mh) return false;
+  const m = motionParams(c, localTime);
+  const sc = Math.max(W / mw, H / mh) * m.scale;
+  const w = mw * sc, h = mh * sc;
+  let dx = 0, dy = 0;
+  const exX = Math.max(0, w - W), exY = Math.max(0, h - H);
+  if (m.type === 'panLR') dx = (0.5 - m.p) * exX;
+  else if (m.type === 'panRL') dx = -(0.5 - m.p) * exX;
+  else if (m.type === 'panUD') dy = (0.5 - m.p) * exY;
+  try { g.drawImage(media, (W - w) / 2 + dx, (H - h) / 2 + dy, w, h); }
+  catch (e) { return false; }
+  return true;
+}
+
+/* draws a clip as a layer: alpha, slide offset and zoom support for transitions */
+function drawClipLayer(g, c, localTime, opt) {
+  opt = opt || {};
+  const alpha = opt.alpha == null ? 1 : opt.alpha;
+  if (alpha <= 0.004) return false;
+  const tx = opt.tx || 0, ty = opt.ty || 0, zoom = opt.zoom || 1;
+  g.save();
+  g.globalAlpha = clamp(alpha, 0, 1);
+  if (tx || ty || zoom !== 1) {
+    g.translate(W / 2 + tx, H / 2 + ty);
+    g.scale(zoom, zoom);
+    g.translate(-W / 2, -H / 2);
+  }
+  const css = clipGradeCss(c);
+  if (CANVAS_FILTER_OK) { try { g.filter = css; } catch (e) {} }
+  const ok = drawClipFrame(g, c, localTime);
+  if (CANVAS_FILTER_OK) { try { g.filter = 'none'; } catch (e) {} }
+  if (!ok) { g.restore(); return false; }
+  if (!CANVAS_FILTER_OK) applyGradeFallback(g, c);
+  g.restore();
+  return true;
+}
+
+/* old Safari without ctx.filter: approximate the grade with blend overlays */
+function applyGradeFallback(g, c) {
+  const base = FILTER_MAP[c.filter] || FILTER_MAP.none;
+  g.save();
+  g.globalCompositeOperation = 'source-atop';
+  if (base.id === 'mono') {
+    g.globalCompositeOperation = 'saturation';
+    g.fillStyle = 'hsl(0,0%,50%)';
+    g.fillRect(0, 0, W, H);
+  } else if (base.id === 'warm') {
+    g.globalAlpha = 0.16; g.globalCompositeOperation = 'overlay';
+    g.fillStyle = '#ff7a18'; g.fillRect(0, 0, W, H);
+  } else if (base.id === 'cool') {
+    g.globalAlpha = 0.16; g.globalCompositeOperation = 'overlay';
+    g.fillStyle = '#3b82f6'; g.fillRect(0, 0, W, H);
+  } else if (base.id === 'cinematic') {
+    g.globalAlpha = 0.1; g.globalCompositeOperation = 'overlay';
+    g.fillStyle = '#ff9147'; g.fillRect(0, 0, W, H);
+  }
+  const br = (c.bright || 0) / 100;
+  if (Math.abs(br) > 0.01) {
+    g.globalCompositeOperation = br > 0 ? 'lighter' : 'source-over';
+    g.globalAlpha = Math.min(0.55, Math.abs(br));
+    g.fillStyle = br > 0 ? '#ffffff' : '#000000';
+    g.fillRect(0, 0, W, H);
+  }
+  g.restore();
+}
+
+function textAnimParams(o, time) {
+  const anim = o.anim || 'none';
+  const d = Math.max(0.05, o.animDur == null ? 0.4 : o.animDur);
+  const loc = time - (o.start || 0);
+  if (anim === 'none') return { a: 1, scale: 1, dy: 0 };
+  if (loc <= 0) return { a: 0, scale: 1, dy: 0 };
+  if (loc >= d) return { a: 1, scale: 1, dy: 0 };
+  const p = clamp(loc / d, 0, 1);
+  const e = 1 - Math.pow(1 - p, 3);
+  if (anim === 'fade') return { a: p, scale: 1, dy: 0 };
+  if (anim === 'pop') {
+    const over = 1 + 0.16 * Math.sin(Math.PI * Math.min(1, p * 1.15));
+    return { a: Math.min(1, p * 2.6), scale: (0.5 + 0.5 * e) * over, dy: 0 };
+  }
+  if (anim === 'slideUp') return { a: Math.min(1, p * 1.7), scale: 1, dy: (1 - e) * (o.size || 64) * 1.15 };
+  if (anim === 'zoomIn') return { a: Math.min(1, p * 1.7), scale: 0.82 + 0.18 * e, dy: 0 };
+  return { a: 1, scale: 1, dy: 0 };
+}
+
 function drawScene(g, time) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 1;
+  g.filter = 'none';
   g.fillStyle = '#000';
   g.fillRect(0, 0, W, H);
-  const c = clipAt(Math.min(time, Math.max(0, clipsEnd() - 0.001)));
+  const tt = Math.min(time, Math.max(0, clipsEnd() - 0.001));
+  const c = clipAt(tt);
   if (c) {
-    if (c.type === 'video' && c.el && c.el.readyState >= 2) {
-      drawCover(g, c.el, c.el.videoWidth, c.el.videoHeight);
-    } else if (c.type === 'image' && c.img && c.img.complete) {
-      drawCover(g, c.img, c.img.naturalWidth, c.img.naturalHeight);
+    const idx = S.clips.indexOf(c);
+    const prev = idx > 0 ? S.clips[idx - 1] : null;
+    const local = Math.max(0, tt - c.start);
+    const tr = c.tr || 'none';
+    const trd = Math.max(0.05, c.trDur == null ? 0.5 : c.trDur);
+    if (prev && tr !== 'none' && local < trd && c.dur > 0.12) {
+      const p = clamp(local / trd, 0, 1);
+      const e = p * p * (3 - 2 * p);
+      const prevLocal = Math.max(0, (prev.dur || 0) - 0.001);
+      if (tr === 'fade') {
+        drawClipLayer(g, c, local, { alpha: e });
+      } else if (tr === 'dissolve') {
+        drawClipLayer(g, prev, prevLocal, { alpha: 1 });
+        drawClipLayer(g, c, local, { alpha: e });
+      } else if (tr === 'slideL' || tr === 'slideR') {
+        const dir = tr === 'slideL' ? -1 : 1;
+        drawClipLayer(g, prev, prevLocal, { alpha: 1, tx: dir * e * W });
+        drawClipLayer(g, c, local, { alpha: 1, tx: -dir * (1 - e) * W });
+      } else if (tr === 'zoom') {
+        drawClipLayer(g, prev, prevLocal, { alpha: 1 - e * 0.3 });
+        drawClipLayer(g, c, local, { alpha: e, zoom: 1 + 0.4 * (1 - e) });
+      }
+    } else {
+      drawClipLayer(g, c, local, {});
     }
   } else if (!S.clips.length) {
     const grad = g.createLinearGradient(0, 0, W, H);
@@ -907,8 +1155,9 @@ function drawScene(g, time) {
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
   }
   for (const s of S.stickers) if (overlap(time, s)) drawSticker(g, s);
-  for (const o of S.texts) if (overlap(time, o)) drawText(g, o);
+  for (const o of S.texts) if (overlap(time, o)) drawText(g, o, textAnimParams(o, time));
   g.globalAlpha = 1;
+  g.filter = 'none';
 }
 
 function render() {
@@ -982,7 +1231,8 @@ async function makeVideoClip(src, name) {
   if (!isFinite(d) || d <= 0) d = 5;
   const clip = {
     id: nid(), type: 'video', url: src, name: name || '영상', el,
-    srcDur: d, srcIn: 0, srcOut: d, speed: 1, dur: d, mute: false, thumb: null
+    srcDur: d, srcIn: 0, srcOut: d, speed: 1, dur: d, mute: false, thumb: null,
+    ...clipFxOf({})
   };
   routeVideoAudio(el, clip);
   return clip;
@@ -1033,7 +1283,7 @@ async function importMediaFiles(files) {
         S.clips.push({
           id: nid(), type: 'image', url, name: f.name.replace(/\.[^.]+$/, ''), img,
           srcDur: 3, srcIn: 0, srcOut: 3, speed: 1, dur: 3, mute: true, thumb: url,
-          naturalW: img.naturalWidth, naturalH: img.naturalHeight
+          naturalW: img.naturalWidth, naturalH: img.naturalHeight, ...clipFxOf({})
         });
       }
       added++;
@@ -1220,6 +1470,7 @@ function buildTimeline() {
   $('#trackVideo').innerHTML = S.clips.map(c =>
     `<div class="clip${isSel('clip', c.id) ? ' sel' : ''}" data-kind="clip" data-id="${c.id}" ` +
     `style="left:${(c.start * p).toFixed(1)}px;width:${Math.max(12, c.dur * p - 2).toFixed(1)}px">` +
+    `${c.tr && c.tr !== 'none' ? '<i class="tlclip-mk"></i>' : ''}` +
     `${c.thumb ? `<img src="${c.thumb}" alt="">` : ''}<span>${esc(c.name || '영상')}${c.speed !== 1 ? ' · ' + c.speed + 'x' : ''}</span></div>`
   ).join('');
 
@@ -1541,6 +1792,18 @@ const selSticker = () => (S.sel && S.sel.kind === 'sticker') ? findObj('sticker'
 const selAudio = () => (S.sel && S.sel.kind === 'audio') ? findObj('audio', S.sel.id) : null;
 const selClip = () => (S.sel && S.sel.kind === 'clip') ? findObj('clip', S.sel.id) : null;
 
+/* ---------------- clip options: transition / filter / motion ---------------- */
+function buildClipOptionGrids() {
+  $('#trGrid').innerHTML = TRANSITIONS.map(t =>
+    `<button class="opt" data-tr="${t.id}">${t.label}</button>`).join('');
+  $('#filterGrid').innerHTML = FILTER_PRESETS.map(f =>
+    `<button class="opt" data-filter="${f.id}">${f.label}</button>`).join('');
+  $('#motionGrid').innerHTML = MOTIONS.map(m =>
+    `<button class="opt" data-motion="${m.id}">${m.label}</button>`).join('');
+  $('#txAnimGrid').innerHTML = TX_ANIMS.map(a =>
+    `<button class="opt" data-anim="${a.id}">${a.label}</button>`).join('');
+}
+
 /* ---------------- text presets ---------------- */
 const TEXT_PRESETS = [
   { id: 'yt', label: '유튜브 노랑', size: 78, style: { font: 'Black Han Sans', color: '#FFE600', strokeColor: '#000000', strokeW: 9, stroke2Color: '#000000', stroke2W: 0, glow: false, bg: false, weight: 800 } },
@@ -1562,7 +1825,8 @@ function addText() {
     x: 0.5, y: 0.78, size: 64, font: 'Pretendard Variable', weight: 800,
     color: '#ffffff', strokeColor: '#000000', strokeW: 5, stroke2Color: '#7c5cff', stroke2W: 0,
     glow: false, glowColor: '#22d3ee', glowSize: 30,
-    bg: false, bgColor: '#000000', bgOpa: 0.55, bgRadius: 0, opacity: 1, lineHeight: 1.28
+    bg: false, bgColor: '#000000', bgOpa: 0.55, bgRadius: 0, opacity: 1, lineHeight: 1.28,
+    anim: 'none', animDur: 0.4
   };
   S.texts.push(o);
   syncEmptyHint();
@@ -1578,6 +1842,17 @@ function applyTextPreset(pr) {
   Object.assign(o, pr.style);
   if (pr.size) o.size = pr.size;
   syncPanels(); render(); buildTimeline();
+}
+
+/* seek just inside the entrance animation so the chosen effect is visible */
+function renderAtAnimPreview() {
+  const o = selText();
+  if (!o) return;
+  const d = Math.max(0.05, o.animDur == null ? 0.4 : o.animDur);
+  if (playing) stopPlayback();
+  t = clamp(o.start + d * 0.45, 0, total());
+  syncVideos(t, true);
+  render();
 }
 
 function buildPresets() {
@@ -1616,6 +1891,9 @@ function fillTextPanel(o) {
   $('#txBgRadius').value = o.bgRadius || 0; $('#txBgRadiusV').textContent = o.bgRadius || 0;
   $('#txStart').value = o.start.toFixed(1); $('#txStartV').textContent = o.start.toFixed(1);
   $('#txDur').value = o.dur.toFixed(1); $('#txDurV').textContent = o.dur.toFixed(1);
+  $$('#txAnimGrid .opt').forEach(b => b.classList.toggle('on', b.dataset.anim === (o.anim || 'none')));
+  const ad = o.animDur == null ? 0.4 : o.animDur;
+  $('#txAnimDur').value = ad; $('#txAnimDurV').textContent = (+ad).toFixed(2);
 }
 
 function hexOf(v, d) {
@@ -1654,11 +1932,22 @@ function bindTextControls() {
   $('#txStart').addEventListener('input', e => change(o => { o.start = +e.target.value; $('#txStartV').textContent = (+e.target.value).toFixed(1); }, { timeline: true }));
   $('#txDur').addEventListener('input', e => change(o => { o.dur = +e.target.value; $('#txDurV').textContent = (+e.target.value).toFixed(1); }, { timeline: true }));
   $('#txCenter').addEventListener('click', () => change(o => { o.x = 0.5; }));
+  $('#txAnimGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-anim]');
+    if (!b) return;
+    change(o => { o.anim = b.dataset.anim; });
+    syncPanels();
+    if (b.dataset.anim !== 'none') renderAtAnimPreview();
+  });
+  $('#txAnimDur').addEventListener('input', e => change(o => {
+    o.animDur = +e.target.value; $('#txAnimDurV').textContent = (+e.target.value).toFixed(2);
+  }));
   $('#btnApplyAll').addEventListener('click', () => {
     const src = selText();
     if (!src) { toast('기준이 될 자막을 먼저 선택해 주세요'); return; }
     const keys = ['font', 'weight', 'size', 'color', 'strokeColor', 'strokeW', 'stroke2Color', 'stroke2W',
-      'glow', 'glowColor', 'glowSize', 'bg', 'bgColor', 'bgOpa', 'bgRadius', 'opacity', 'lineHeight'];
+      'glow', 'glowColor', 'glowSize', 'bg', 'bgColor', 'bgOpa', 'bgRadius', 'opacity', 'lineHeight',
+      'anim', 'animDur'];
     let n = 0;
     S.texts.forEach(o => { if (o !== src) { keys.forEach(k => o[k] = src[k]); n++; } });
     render(); buildTimeline();
@@ -1854,12 +2143,19 @@ function renderClipList() {
     box.innerHTML = '<div class="empty-pane" style="grid-column:1/-1">아직 미디어가 없습니다.<br>위 버튼으로 사진·영상을 추가하세요.</div>';
     return;
   }
-  box.innerHTML = S.clips.map((c, i) =>
-    `<div class="list-item${isSel('clip', c.id) ? ' sel' : ''}" data-clip="${c.id}">` +
-    `${c.thumb ? `<img class="mini-thumb" src="${c.thumb}" alt="">` : '<div class="mini-thumb"></div>'}` +
-    `<div class="li-main"><div class="li-t">${i + 1}. ${esc(c.name || '미디어')}</div>` +
-    `<div class="li-s">${c.type === 'video' ? '영상' : '이미지'} · ${c.dur.toFixed(1)}초${c.speed !== 1 ? ' · ' + c.speed + 'x' : ''}</div></div>` +
-    `<button class="li-x" data-delclip="${c.id}" title="삭제">✕</button></div>`).join('');
+  box.innerHTML = S.clips.map((c, i) => {
+    const tags = [];
+    if (c.tr && c.tr !== 'none') tags.push(`<span class="cbadge">${TR_NAME[c.tr] || c.tr}</span>`);
+    if (c.filter && c.filter !== 'none') tags.push(`<span class="cbadge f">${FILTER_NAME[c.filter] || c.filter}</span>`);
+    if (c.motion && c.motion !== 'none') tags.push(`<span class="cbadge m">${MOTION_NAME[c.motion] || c.motion}</span>`);
+    return `<div class="list-item${isSel('clip', c.id) ? ' sel' : ''}" data-clip="${c.id}">` +
+      `${c.thumb ? `<img class="mini-thumb" src="${c.thumb}" alt="">` : '<div class="mini-thumb"></div>'}` +
+      `<div class="li-main"><div class="li-t">${i + 1}. ${esc(c.name || '미디어')}</div>` +
+      `<div class="li-s">${c.type === 'video' ? '영상' : '이미지'} · ${c.dur.toFixed(1)}초${c.speed !== 1 ? ' · ' + c.speed + 'x' : ''}</div>` +
+      (tags.length ? `<div class="li-s" style="margin-top:3px">${tags.join('')}</div>` : '') +
+      `</div>` +
+      `<button class="li-x" data-delclip="${c.id}" title="삭제">✕</button></div>`;
+  }).join('');
 }
 
 function fillClipPanel(o) {
@@ -1872,6 +2168,19 @@ function fillClipPanel(o) {
     $('#clipDurV').textContent = o.dur.toFixed(1) + '초';
   }
   $('#clipMute').checked = !!o.mute;
+  const tr = o.tr || 'none';
+  $$('#trGrid .opt').forEach(b => b.classList.toggle('on', b.dataset.tr === tr));
+  const td = o.trDur == null ? 0.5 : o.trDur;
+  $('#trDur').value = td; $('#trDurV').textContent = (+td).toFixed(2);
+  $('#trDur').disabled = tr === 'none';
+  $('#trDur').style.opacity = tr === 'none' ? '.4' : '1';
+  $$('#filterGrid .opt').forEach(b => b.classList.toggle('on', b.dataset.filter === (o.filter || 'none')));
+  $('#cbBright').value = o.bright || 0; $('#cbBrightV').textContent = o.bright || 0;
+  $('#cbContrast').value = o.contrast || 0; $('#cbContrastV').textContent = o.contrast || 0;
+  $('#cbSat').value = o.sat || 0; $('#cbSatV').textContent = o.sat || 0;
+  $$('#motionGrid .opt').forEach(b => b.classList.toggle('on', b.dataset.motion === (o.motion || 'none')));
+  const ma = o.motionAmt == null ? 60 : o.motionAmt;
+  $('#motionAmt').value = ma; $('#motionAmtV').textContent = ma;
 }
 
 function splitClip() {
@@ -1893,6 +2202,8 @@ function splitClip() {
     b = { ...c, id: nid(), srcIn: c.srcIn + local, srcOut: c.srcOut };
     c.dur = local; c.srcOut = c.srcIn + local;
   }
+  b.tr = 'none'; // 분할된 뒷부분에는 진입 전환을 물려주지 않음
+  b.trDur = c.trDur;
   S.clips.splice(S.clips.indexOf(c) + 1, 0, b);
   recompute();
   buildTimeline(); renderClipList(); render(); updateExportInfo();
@@ -1936,6 +2247,55 @@ function bindClipControls() {
   }));
   $('#clipMoveUp').addEventListener('click', () => moveClip(-1));
   $('#clipMoveDown').addEventListener('click', () => moveClip(1));
+  $('#trGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-tr]');
+    if (!b) return;
+    change(o => {
+      o.tr = b.dataset.tr;
+      if (o.trDur == null) o.trDur = 0.5;
+    });
+  });
+  $('#trDur').addEventListener('input', e => change(o => {
+    o.trDur = +e.target.value;
+    $('#trDurV').textContent = (+e.target.value).toFixed(2);
+  }));
+  $('#filterGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-filter]');
+    if (!b) return;
+    change(o => { o.filter = b.dataset.filter; });
+  });
+  $('#cbBright').addEventListener('input', e => change(o => {
+    o.bright = +e.target.value; $('#cbBrightV').textContent = e.target.value;
+  }));
+  $('#cbContrast').addEventListener('input', e => change(o => {
+    o.contrast = +e.target.value; $('#cbContrastV').textContent = e.target.value;
+  }));
+  $('#cbSat').addEventListener('input', e => change(o => {
+    o.sat = +e.target.value; $('#cbSatV').textContent = e.target.value;
+  }));
+  $('#cbReset').addEventListener('click', () => change(o => {
+    o.filter = 'none'; o.bright = 0; o.contrast = 0; o.sat = 0;
+  }));
+  $('#cbToAll').addEventListener('click', () => {
+    const src = selClip();
+    if (!src) { toast('기준이 될 클립을 먼저 선택해 주세요'); return; }
+    const keys = ['filter', 'bright', 'contrast', 'sat'];
+    let n = 0;
+    S.clips.forEach(o => { if (o !== src) { keys.forEach(k => o[k] = src[k]); n++; } });
+    render(); buildTimeline(); renderClipList();
+    toast(n + '개 클립에 색보정을 적용했어요');
+  });
+  $('#motionGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-motion]');
+    if (!b) return;
+    change(o => {
+      o.motion = b.dataset.motion;
+      if (o.motionAmt == null) o.motionAmt = 60;
+    });
+  });
+  $('#motionAmt').addEventListener('input', e => change(o => {
+    o.motionAmt = +e.target.value; $('#motionAmtV').textContent = e.target.value;
+  }));
   $('#clipSplit').addEventListener('click', splitClip);
   $('#clipDelete').addEventListener('click', deleteSelected);
   $('#btnAddMedia').addEventListener('click', () => $('#fileMedia').click());
@@ -2036,7 +2396,10 @@ async function saveProject() {
     for (const c of S.clips) {
       clips.push({
         type: c.type, name: c.name, url: await urlToDataURL(c.url, cache),
-        srcDur: c.srcDur, srcIn: c.srcIn, srcOut: c.srcOut, speed: c.speed, mute: c.mute
+        srcDur: c.srcDur, srcIn: c.srcIn, srcOut: c.srcOut, speed: c.speed, mute: c.mute,
+        tr: c.tr || 'none', trDur: c.trDur, filter: c.filter || 'none',
+        bright: c.bright || 0, contrast: c.contrast || 0, sat: c.sat || 0,
+        motion: c.motion || 'none', motionAmt: c.motionAmt
       });
     }
     const stickers = [];
@@ -2098,6 +2461,7 @@ async function loadProject(file) {
         clip.speed = c.speed || 1;
         clip.mute = !!c.mute;
         if (clip._gain) clip._gain.gain.value = clip.mute ? 0 : 1;
+        applyClipFx(clip, c);
         S.clips.push(clip);
         captureThumb(clip);
       } else {
@@ -2106,7 +2470,7 @@ async function loadProject(file) {
         S.clips.push({
           id: nid(), type: 'image', url: c.url, img, name: c.name,
           srcDur: c.srcDur || 3, srcIn: 0, srcOut: c.srcOut || 3, speed: c.speed || 1,
-          dur: 3, mute: true, thumb: c.url
+          dur: 3, mute: true, thumb: c.url, ...clipFxOf(c)
         });
       }
     }
@@ -2344,6 +2708,7 @@ function init() {
   buildStickerGrid();
   buildSfxGrid();
   buildPresets();
+  buildClipOptionGrids();
   bindTextControls();
   bindStickerControls();
   bindAudioControls();
