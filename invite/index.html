@@ -37,8 +37,8 @@
   body{
     margin:0;background:var(--paper);color:var(--ink);
     font-family:var(--sans);font-weight:400;line-height:1.78;
-    letter-spacing:-0.012em;
-    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.012em;word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
     padding-bottom:env(safe-area-inset-bottom);
   }
   img{max-width:100%;display:block}
@@ -62,7 +62,7 @@
   }
   .hero__inner{position:relative;z-index:1;width:100%;max-width:var(--maxw)}
   .chandelier{
-    width:min(52%,10.5rem);height:auto;margin:0 auto .2rem;display:block;
+    width:min(60%,12rem);height:auto;margin:0 auto .2rem;display:block;
     filter:drop-shadow(0 0 14px rgba(229,201,123,.35));
     opacity:.92;
   }
@@ -123,7 +123,7 @@
 
   /* ---------- SECTIONS ---------- */
   main{display:block}
-  .sec{max-width:var(--maxw);margin:0 auto;padding:4.2rem 1.4rem 0}
+  .sec{max-width:var(--maxw);margin:0 auto;padding:4.2rem 1.4rem 0;scroll-margin-top:1rem}
   .sec:last-of-type{padding-bottom:3.4rem}
   .sec__head{text-align:center;margin-bottom:2.2rem}
   .sec__num{
@@ -150,10 +150,9 @@
   .countdown b{display:block;font-family:var(--serif);font-weight:400;font-size:1.62rem;line-height:1.2;letter-spacing:.02em;font-variant-numeric:tabular-nums}
   .countdown span{display:block;margin-top:.45rem;font-size:.68rem;letter-spacing:.2em;color:var(--gray)}
   .countdown .is-day b{color:var(--ink)}
-  .countdown .is-day b small{font-size:.42em;color:var(--gold);letter-spacing:.1em;margin-right:.1em;vertical-align:.55em}
 
   /* ---------- LETTER ---------- */
-  .letter{font-family:var(--serif);font-weight:300;font-size:1rem;line-height:2.15;text-align:center;color:var(--ink-soft);letter-spacing:.005em}
+  .letter{font-family:var(--serif);font-weight:300;font-size:1rem;line-height:2.1;text-align:center;color:var(--ink-soft);letter-spacing:0}
   .letter p{margin:0 0 1.4rem}
   .letter p:last-child{margin-bottom:0}
   .letter strong{font-weight:500;color:var(--ink)}
@@ -202,8 +201,8 @@
   .gal__item--wide{grid-column:1 / -1;aspect-ratio:4 / 5}
   .gal__item--sq{aspect-ratio:1 / 1}
   .gal__item--wide2{grid-column:1 / -1;aspect-ratio:16 / 9}
-  .gal__no{font-family:var(--serif);font-size:.74rem;letter-spacing:.28em;text-indent:.28em;color:#A9A79F}
-  .gal__ratio{font-size:.66rem;letter-spacing:.14em;color:#B4B2AA}
+  .gal__no{font-family:var(--serif);font-size:.76rem;letter-spacing:.28em;text-indent:.28em;color:#8C8A82}
+  .gal__ratio{font-size:.68rem;letter-spacing:.12em;color:#93918A}
   .gal__cap{
     max-width:var(--maxw);margin:1.1rem auto 0;font-size:.76rem;color:#8A8D91;text-align:center;line-height:1.8;padding:0 .5rem;
   }
@@ -261,8 +260,9 @@
   .acct__num{font-family:var(--serif);font-size:.95rem;letter-spacing:.04em;color:var(--ink)}
   .acct__num small{display:block;font-family:var(--sans);font-size:.74rem;color:var(--gray);letter-spacing:0;margin-top:.15rem}
   .acct__copy{
-    flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .75rem;
-    border:1px solid var(--line);border-radius:.15rem;font-size:.76rem;color:var(--ink-soft);background:#fff;
+    flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+    padding:.45rem .8rem;border:1px solid var(--line);border-radius:.15rem;
+    font-size:.76rem;color:var(--ink-soft);background:#fff;
   }
   .acct__copy:active{background:#F4F3EF}
 
@@ -283,7 +283,8 @@
   }
   footer .f-name{font-family:var(--serif);font-size:1rem;letter-spacing:.18em;color:#EDE7DA;margin:0}
   footer .f-date{font-size:.76rem;letter-spacing:.26em;margin:.7rem 0 0;color:#9C9686}
-  footer .f-draft{margin:1.6rem 0 0;font-size:.68rem;line-height:1.9;color:#7D7969;letter-spacing:.02em}
+  footer .f-draft{margin:1.6rem 0 0;font-size:.7rem;line-height:1.9;color:#8A8574;letter-spacing:.02em}
+  @media (max-width:639px){footer{padding-bottom:5.4rem}}
 
   /* ---------- BOTTOM BAR ---------- */
   .dock{
@@ -369,43 +370,43 @@
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__frame" aria-hidden="true"></div>
   <div class="hero__inner">
-    <svg class="chandelier" viewBox="0 0 400 260" role="img" aria-label="샹들리에 장식">
+    <svg class="chandelier" viewBox="0 0 320 250" role="img" aria-label="샹들리에 장식">
       <defs>
         <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#F0DCA4"/><stop offset="1" stop-color="#C9A227"/>
+          <stop offset="0" stop-color="#F4E4B4"/><stop offset="1" stop-color="#C9A227"/>
         </linearGradient>
       </defs>
       <g fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-linecap="round">
-        <path d="M200 2v40"/>
-        <circle cx="200" cy="46" r="4"/>
-        <path d="M200 52v8"/>
-        <path d="M200 64C172 68 150 82 141 104"/>
-        <path d="M200 64c28 4 50 18 59 40"/>
-        <path d="M141 104V90M259 104V90"/>
-        <path d="M200 88C162 92 126 112 111 142"/>
-        <path d="M200 88c38 4 74 24 89 54"/>
-        <path d="M111 142v-16M289 142v-16"/>
-        <path d="M200 112C154 118 104 144 86 184"/>
-        <path d="M200 112c46 6 96 32 114 72"/>
-        <path d="M86 184v-18M314 184v-18"/>
-        <path d="M200 116v78"/>
-        <path d="M200 194l-12 22M200 194l12 22M200 194v30"/>
-        <path d="M141 90h0M259 90h0"/>
+        <path d="M160 0v158"/>
+        <circle cx="160" cy="13" r="2.4"/>
+        <ellipse cx="160" cy="46" rx="7" ry="2"/>
+        <ellipse cx="160" cy="88" rx="9" ry="2.4"/>
+        <ellipse cx="160" cy="126" rx="6" ry="1.8"/>
+        <path d="M160 96c0 26-44 26-44 0"/>
+        <path d="M160 96c0 26 44 26 44 0"/>
+        <path d="M160 124c0 34-68 34-68 0"/>
+        <path d="M160 124c0 34 68 34 68 0"/>
+        <path d="M160 152c0 42-94 42-94 0"/>
+        <path d="M160 152c0 42 94 42 94 0"/>
+        <path d="M116 96v-14M204 96v-14"/>
+        <path d="M92 124v-16M228 124v-16"/>
+        <path d="M66 152v-18M254 152v-18"/>
+        <path d="M110 96h12M198 96h12M85 124h14M221 124h14M58 152h16M246 152h16"/>
+        <path d="M160 158v24"/>
+        <path d="M160 182c-7 6-10 12-10 18 0 6 5 11 10 13 5-2 10-7 10-13 0-6-3-12-10-18z"/>
+        <path d="M138 122v9M182 122v9M112 150v10M208 150v10M86 178v10M234 178v10" stroke-width=".75"/>
       </g>
       <g fill="url(#goldGrad)">
-        <ellipse cx="141" cy="84" rx="2.4" ry="5.4"/>
-        <ellipse cx="259" cy="84" rx="2.4" ry="5.4"/>
-        <ellipse cx="111" cy="120" rx="2.4" ry="5.4"/>
-        <ellipse cx="289" cy="120" rx="2.4" ry="5.4"/>
-        <ellipse cx="86" cy="160" rx="2.4" ry="5.4"/>
-        <ellipse cx="314" cy="160" rx="2.4" ry="5.4"/>
-        <circle cx="176" cy="72" r="1.5"/><circle cx="224" cy="72" r="1.5"/>
-        <circle cx="160" cy="96" r="1.3"/><circle cx="240" cy="96" r="1.3"/>
-        <circle cx="150" cy="110" r="1.3"/><circle cx="250" cy="110" r="1.3"/>
-        <circle cx="128" cy="130" r="1.2"/><circle cx="272" cy="130" r="1.2"/>
-        <circle cx="200" cy="210" r="1.6"/>
-        <circle cx="188" cy="228" r="1.3"/><circle cx="212" cy="228" r="1.3"/>
-        <circle cx="200" cy="236" r="1.5"/>
+        <ellipse cx="116" cy="76" rx="2.2" ry="5"/>
+        <ellipse cx="204" cy="76" rx="2.2" ry="5"/>
+        <ellipse cx="92" cy="102" rx="2.2" ry="5"/>
+        <ellipse cx="228" cy="102" rx="2.2" ry="5"/>
+        <ellipse cx="66" cy="128" rx="2.2" ry="5"/>
+        <ellipse cx="254" cy="128" rx="2.2" ry="5"/>
+        <circle cx="138" cy="133" r="1.3"/><circle cx="182" cy="133" r="1.3"/>
+        <circle cx="112" cy="162" r="1.3"/><circle cx="208" cy="162" r="1.3"/>
+        <circle cx="86" cy="190" r="1.2"/><circle cx="234" cy="190" r="1.2"/>
+        <circle cx="160" cy="216" r="1.4"/>
       </g>
     </svg>
 
@@ -459,7 +460,7 @@
     </div>
 
     <div class="countdown" id="countdown" aria-label="예식까지 남은 시간">
-      <div class="is-day"><b><small>D</small><span id="cd-d">–</span></b><span>DAYS</span></div>
+      <div class="is-day"><b id="cd-d">–</b><span>DAYS</span></div>
       <div><b id="cd-h">–</b><span>HOURS</span></div>
       <div><b id="cd-m">–</b><span>MIN</span></div>
       <div><b id="cd-s">–</b><span>SEC</span></div>
