@@ -307,9 +307,9 @@
   /* ---------- MODAL ---------- */
   .modal{
     position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
-    background:rgba(13,27,42,.55);opacity:0;pointer-events:none;transition:opacity .25s;
+    background:rgba(13,27,42,.55);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s;
   }
-  .modal.is-open{opacity:1;pointer-events:auto}
+  .modal.is-open{opacity:1;visibility:visible;pointer-events:auto}
   .modal__box{
     width:100%;max-width:var(--maxw);max-height:92vh;overflow:auto;background:var(--paper);
     border-radius:.9rem .9rem 0 0;padding:1.6rem 1.35rem calc(1.6rem + env(safe-area-inset-bottom));
@@ -808,7 +808,7 @@
   /* ---------- 지도 링크 ---------- */
   var PLACE_NAME = "노비아갈라 전자관 벨라지오홀";
   var MAPS = {
-    naver: "https://map.naver.com/p/search/" + encodeURIComponent("대구 북구 유통단지로 45"),
+    naver: "https://map.naver.com/p/search/" + encodeURIComponent("노비아갈라 전자관"),
     kakao: "https://map.kakao.com/link/to/" + encodeURIComponent("노비아갈라 전자관") + "," + EVENT.lat + "," + EVENT.lng,
     tmap: "tmap://route?goalname=" + encodeURIComponent(PLACE_NAME) + "&goalx=" + EVENT.lng + "&goaly=" + EVENT.lat
   };
