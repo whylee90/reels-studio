@@ -147,12 +147,12 @@
   .act svg{width:.95rem;height:.95rem;flex:none}
 
   /* sticky utility bar */
-  .util-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  .util-bar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .5rem;
     padding:.55rem var(--pad);background:rgba(251,248,242,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line-2)}
-  .util-bar__label{font-family:var(--sans);font-size:.8125rem;letter-spacing:.12em;color:var(--gray)}
+  .util-bar__label{white-space:nowrap;font-family:var(--sans);font-size:.8125rem;letter-spacing:.12em;color:var(--gray)}
   .util-bar__btns{display:flex;align-items:center;gap:.4rem}
-  .util-btn{display:inline-flex;align-items:center;gap:.3rem;min-height:2.25rem;padding:.35rem .8rem;
+  .util-btn{display:inline-flex;align-items:center;gap:.3rem;min-height:2.25rem;white-space:nowrap;padding:.35rem .8rem;
     border:1px solid var(--gold-soft);border-radius:999px;background:var(--paper-3);
     font-family:var(--sans);font-size:.8125rem;letter-spacing:.02em;color:var(--ink-2);transition:background .18s,color .18s}
   .util-btn[aria-pressed="true"]{background:var(--accent);color:#FFF8EA;border-color:var(--accent)}
