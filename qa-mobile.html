@@ -14,9 +14,9 @@
 </head>
 <body>
 <div class="row">
-  <figure><figcaption>invite-v5</figcaption><iframe id="f5" src="invite-v5/" title="invite-v5"></iframe></figure>
-  <figure><figcaption>invite-v6</figcaption><iframe id="f6" src="invite-v6/" title="invite-v6"></iframe></figure>
-  <figure><figcaption>invite-v7</figcaption><iframe id="f7" src="invite-v7/" title="invite-v7"></iframe></figure>
+  <figure><figcaption>invite-v5</figcaption><iframe id="f5" title="invite-v5" data-dir="invite-v5"></iframe></figure>
+  <figure><figcaption>invite-v6</figcaption><iframe id="f6" title="invite-v6" data-dir="invite-v6"></iframe></figure>
+  <figure><figcaption>invite-v7</figcaption><iframe id="f7" title="invite-v7" data-dir="invite-v7"></iframe></figure>
 </div>
 <script>
 (function () {
@@ -33,6 +33,7 @@
         f.contentWindow.scrollTo(0, top);
       } catch (e) {}
     });
+    f.src = f.getAttribute('data-dir') + '/?b=' + Date.now();
   });
 })();
 </script>
