@@ -14,8 +14,17 @@
 <body>
 <div class="row"><iframe id="f" src="../invite-v8/"></iframe></div>
 <script>
+  var f = document.getElementById('f');
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument;
+      var s = d.createElement('style');
+      s.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0;display:none}';
+      d.head.appendChild(s);
+    } catch (e) {}
+  });
   var p = new URLSearchParams(location.search);
-  if (p.get('u')) document.getElementById('f').src = '../' + p.get('u') + '/';
+  if (p.get('u')) f.src = '../' + p.get('u') + '/';
 </script>
 </body>
 </html>
