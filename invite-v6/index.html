@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<!--
+  모바일 청첩장 시안 6 — Tonight 순수형 (페이지시스터즈 「Tonight」 매거진 · 다크 필름 에디토리얼)
+  예식: 2027. 03. 06.(토) 14:00 · 대구 북구 유통단지로 45 노비아갈라 전자관 벨라지오홀
+  - Q&A 없음 · 층수/주차 대수/무료 시간/버스 번호 없음(예식장 확인 전)
+  - 혼주 성함·계좌번호 마스킹 유지 · 자동재생 BGM 없음
+-->
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>이종완 · 배현아 — Tonight</title>
+<meta name="description" content="2027년 3월 6일 토요일 오후 2시 · 대구 북구 노비아갈라 전자관 벨라지오홀">
+<meta name="theme-color" content="#100E0D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이종완 · 배현아 — And so it begins">
+<meta property="og:description" content="2027. 03. 06. SAT 14:00 · 노비아갈라 전자관 벨라지오홀">
+<meta property="og:image" content="../invite-v5/images/hero-night.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@200;300;400;500&family=Great+Vibes&family=Archivo:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Noto+Serif+KR:wght@200;300;400;500&family=Great+Vibes&family=Archivo:wght@400;500;600;700&display=swap"></noscript>
+<style>
+  :root{
+    --night:#100E0D;
+    --night-2:#171413;
+    --night-3:#1E1A18;
+    --white:#F5F1EA;
+    --dim:rgba(245,241,234,.72);
+    --dim-2:rgba(245,241,234,.52);
+    --line:rgba(245,241,234,.18);
+    --line-2:rgba(245,241,234,.10);
+    --orange:#FF5A1F;
+    --orange-soft:#FF7A45;
+    --serif:'Noto Serif KR','AppleMyungjo','Nanum Myeongjo',serif;
+    --display:'Cormorant Garamond','Noto Serif KR',Georgia,serif;
+    --script:'Great Vibes','Snell Roundhand',cursive;
+    --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    --pad:1.5rem;
+    --maxw:34rem;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  html.lg{font-size:19px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  body{margin:0;background:var(--night);color:var(--white);font-family:var(--serif);font-weight:300;
+    font-size:1rem;line-height:1.92;letter-spacing:-.005em;word-break:keep-all;overflow-wrap:break-word;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(245,241,234,.055) 1px, transparent 1px);background-size:3px 3px}
+  main,header,footer,.sec{position:relative;z-index:1}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+  ::selection{background:var(--orange);color:#111}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--white);color:var(--night);padding:.7rem 1rem;font-size:.875rem}
+  .skip:focus{left:.75rem;top:.75rem}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+
+  /* HERO — COVER */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+  .hero__media{position:absolute;inset:0;z-index:-2}
+  .hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:saturate(1.06) contrast(1.04) brightness(.92)}
+  .hero__veil{position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(9,7,6,.72) 0%,rgba(9,7,6,.3) 24%,rgba(9,7,6,.16) 44%,rgba(9,7,6,.62) 76%,rgba(9,7,6,.95) 100%)}
+  .hero__inner{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;
+    width:100%;max-width:var(--maxw);margin:0 auto;padding:calc(env(safe-area-inset-top) + 1.7rem) var(--pad) calc(env(safe-area-inset-bottom) + 1.5rem)}
+  .cover__kicker{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    font-family:var(--sans);font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+  .cover__kicker span{white-space:nowrap}
+  .masthead{text-align:center;margin-top:1.5rem}
+  .masthead__issue{font-family:var(--display);font-style:italic;font-weight:400;font-size:.9375rem;letter-spacing:.07em;margin:0;color:rgba(255,255,255,.9)}
+  .masthead__title{font-family:var(--script);font-weight:400;font-size:clamp(3.2rem,17.5vw,4.8rem);line-height:1.04;margin:.1rem 0 0;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+  .masthead__rule{width:3.2rem;height:1px;background:var(--orange);margin:1rem auto 0}
+  .hero__mid{margin-top:auto;padding-top:34vh}
+  .headline{font-family:var(--sans);font-weight:700;text-transform:uppercase;font-size:clamp(2.2rem,10.4vw,3rem);
+    line-height:.96;letter-spacing:.004em;margin:0;color:var(--orange);text-shadow:0 2px 22px rgba(0,0,0,.4)}
+  .headline span{display:block}
+  .couple{margin:1.15rem 0 0;font-family:var(--sans);font-weight:400;font-size:1.0625rem;letter-spacing:.17em;color:#fff;display:flex;gap:.42rem;line-height:1.6}
+  .couple b{color:var(--orange);font-weight:400;font-size:1.125rem}
+  .hero__foot{margin-top:2.4rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.32);
+    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.8rem 1rem}
+  .hero__when{font-family:var(--sans);font-size:.8125rem;letter-spacing:.15em;text-transform:uppercase;margin:0;line-height:1.9;color:#fff}
+  .hero__where{font-family:var(--serif);font-size:.875rem;margin:.2rem 0 0;color:rgba(255,255,255,.86)}
+  .cue{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+  .cue i{display:block;width:1px;height:26px;background:linear-gradient(180deg,var(--orange),rgba(255,255,255,.2));animation:cue 2.4s var(--ease) infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.45);opacity:.6}50%{transform:scaleY(1);opacity:1}}
+
+  /* CONTENTS */
+  .contents{margin-top:0;padding:2.4rem 0 .4rem;border-bottom:1px solid var(--line)}
+  .contents__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+  .contents__title{font-family:var(--display);font-style:italic;font-size:1.375rem;margin:0;color:var(--white)}
+  .contents__no{font-family:var(--sans);font-size:.8125rem;letter-spacing:.2em;color:var(--orange);text-transform:uppercase}
+  .toc{list-style:none;margin:0;padding:0}
+  .toc li{border-top:1px solid var(--line-2)}
+  .toc a{display:grid;grid-template-columns:2.2rem 1fr auto;align-items:baseline;gap:.8rem;padding:.72rem 0;color:var(--dim)}
+  .toc a:hover,.toc a:focus-visible{color:var(--white)}
+  .toc .n{font-family:var(--sans);font-size:.8125rem;letter-spacing:.1em;color:var(--orange-soft)}
+  .toc .t{font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+  .toc .e{font-family:var(--display);font-style:italic;font-size:.875rem;color:var(--dim-2)}
+
+  /* SECTIONS */
+  .sec{padding:3.6rem 0 0}
+  .sec__head{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"num title" "num en";column-gap:.95rem;
+    align-items:baseline;padding-top:.9rem;border-top:1px solid var(--line);margin-bottom:1.7rem}
+  .sec__num{grid-area:num;font-family:var(--sans);font-weight:500;font-size:.8125rem;letter-spacing:.12em;color:var(--orange);line-height:1.2}
+  .sec__title{grid-area:title;margin:0;font-family:var(--serif);font-weight:300;font-size:1.375rem;letter-spacing:.005em;line-height:1.35}
+  .sec__en{grid-area:en;font-family:var(--display);font-style:italic;font-size:.9375rem;color:var(--dim-2);margin-top:.1rem}
+
+  /* invitation */
+  .pull{margin:0 0 1.5rem;padding-left:1rem;border-left:2px solid var(--orange);font-size:1.25rem;line-height:1.7;letter-spacing:-.015em;color:var(--white);font-weight:300}
+  .letter p{margin:0 0 1rem;color:var(--dim)}
+  .letter p:last-child{margin-bottom:0}
+  .letter strong{font-weight:400;color:var(--white);border-bottom:1px solid var(--orange);padding-bottom:1px}
+  .byname{display:grid;gap:.9rem;margin-top:2rem}
+  @media (min-width:26rem){.byname{grid-template-columns:1fr 1fr;gap:1.3rem}}
+  .bn{padding:1.05rem;border:1px solid var(--line-2);background:rgba(255,255,255,.025)}
+  .bn__role{margin:0 0 .5rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:.22em;text-transform:uppercase;color:var(--orange-soft)}
+  .bn__name{margin:0;font-family:var(--serif);font-size:1.25rem;font-weight:300;letter-spacing:.02em}
+  .bn__of{margin:.45rem 0 0;font-size:.875rem;line-height:1.8;color:var(--dim-2)}
+
+  /* the day */
+  .day{text-align:center}
+  .day__en{font-family:var(--display);font-style:italic;font-size:1rem;color:var(--dim-2);margin:0;letter-spacing:.05em}
+  .day__num{margin:.3rem 0 0;font-family:var(--display);font-weight:300;font-size:clamp(3.5rem,17.5vw,4.8rem);line-height:1;letter-spacing:-.01em;color:var(--white)}
+  .day__num em{font-style:normal;color:var(--orange)}
+  .day__time{margin:.85rem 0 0;font-family:var(--sans);font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-soft)}
+  .day__place{margin:.5rem 0 0;font-size:.9375rem;color:var(--dim);line-height:1.8}
+  .cal{margin:1.8rem auto 0;max-width:20rem;padding:1.05rem .85rem .95rem;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .cal__head{display:flex;align-items:baseline;justify-content:center;gap:.5rem;margin-bottom:.7rem}
+  .cal__m{font-family:var(--sans);font-size:.8125rem;letter-spacing:.24em;text-transform:uppercase;color:var(--white)}
+  .cal__y{font-family:var(--display);font-style:italic;font-size:.9375rem;color:var(--dim-2)}
+  .cal__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.15rem;text-align:center}
+  .cal__dow{font-family:var(--sans);font-size:.8125rem;color:var(--dim-2);padding-bottom:.28rem}
+  .cal__dow:first-child{color:var(--orange-soft)}
+  .cal__d{font-family:var(--sans);font-size:.8125rem;line-height:2.15;color:var(--dim)}
+  .cal__d--out{color:rgba(245,241,234,.22)}
+  .cal__d--on{background:var(--orange);color:#150C07;font-weight:700;border-radius:50%;box-shadow:0 2px 14px rgba(255,90,31,.36)}
+  .cal__cap{margin:.7rem 0 0;text-align:center;font-size:.8125rem;color:var(--dim-2)}
+  .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.6rem}
+  .act{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.85rem;padding:.55rem 1.15rem;
+    border:1px solid var(--line);border-radius:2px;background:transparent;font-family:var(--sans);font-size:.875rem;
+    letter-spacing:.06em;color:var(--white);transition:background .18s,color .18s,border-color .18s}
+  .act:hover,.act:active{background:var(--white);color:var(--night);border-color:var(--white)}
+  .act--fill{background:var(--orange);border-color:var(--orange);color:#150C07;font-weight:600}
+  .act--fill:hover,.act--fill:active{background:var(--orange-soft);border-color:var(--orange-soft);color:#150C07}
+  .act svg{width:1.05rem;height:1.05rem;flex:none}
+
+  /* spread photo */
+  .spread{margin:3.4rem calc(var(--pad) * -1) 0;position:relative}
+  .spread img{width:100%;height:auto;max-height:78vh;object-fit:cover}
+  .spread figcaption{display:flex;justify-content:space-between;gap:1rem;padding:.65rem var(--pad) 0;
+    font-family:var(--sans);font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2)}
+
+  /* film */
+  .film-wrap{margin:1.8rem calc(var(--pad) * -1) 0;background:#0A0908;padding:1.3rem 0 1.05rem;position:relative;overflow:hidden;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+  .film-wrap::before,.film-wrap::after{content:"";position:absolute;left:0;right:0;height:9px;
+    background-image:radial-gradient(circle at 6px 4.5px, rgba(245,241,234,.34) 2.1px, transparent 2.6px);
+    background-size:15px 9px;background-repeat:repeat-x}
+  .film-wrap::before{top:5px}
+  .film-wrap::after{bottom:5px}
+  .film__label{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--dim-2);
+    font-family:var(--sans);font-size:.8125rem;letter-spacing:.22em;text-transform:uppercase;padding:0 1.35rem .8rem}
+  .film{display:flex;gap:.55rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem 1.35rem 1.5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .film::-webkit-scrollbar{display:none}
+  .frame{flex:0 0 auto;scroll-snap-align:center;position:relative;width:74vw;max-width:19rem;background:#000;border:1px solid rgba(245,241,234,.16);padding:0;margin:0}
+  .frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+  .frame--land img{aspect-ratio:4/3}
+  .frame figcaption{position:absolute;left:.55rem;bottom:.45rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:.18em;color:rgba(255,255,255,.86);text-shadow:0 1px 6px rgba(0,0,0,.9)}
+  .film__hint{margin:0;padding:0 1.35rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:.06em;color:var(--dim-2)}
+  .gal-note{margin:1.1rem 0 0;text-align:center;font-size:.8125rem;color:var(--dim-2)}
+
+  /* location */
+  .venue__name{margin:0;font-family:var(--serif);font-size:1.3125rem;font-weight:300}
+  .venue__hall{margin:.2rem 0 0;font-family:var(--sans);font-size:.8125rem;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-soft)}
+  .addr{margin:1.2rem 0 0;padding:0;border-top:1px solid var(--line-2)}
+  .addr div{display:grid;grid-template-columns:4.2rem 1fr;gap:.6rem;padding:.58rem 0;border-bottom:1px solid var(--line-2)}
+  .addr dt{font-family:var(--sans);font-size:.8125rem;letter-spacing:.1em;color:var(--dim-2);text-transform:uppercase}
+  .addr dd{margin:0;font-size:.9375rem;line-height:1.7;color:var(--white)}
+  .alert{display:flex;gap:.6rem;margin:1.25rem 0 0;padding:.85rem .9rem;background:rgba(255,90,31,.09);border-left:2px solid var(--orange);
+    font-size:.875rem;line-height:1.75;color:#FFC4AC}
+  .alert b{font-weight:500;color:#FFD8C8}
+  .copy-addr{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;padding:.5rem .1rem;font-family:var(--sans);
+    font-size:.875rem;letter-spacing:.04em;color:var(--dim);border-bottom:1px solid var(--line)}
+  .copy-addr svg{width:1rem;height:1rem}
+  .mapbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1.3rem}
+  .mapbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;min-height:4.2rem;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);font-family:var(--sans);font-size:.8125rem;letter-spacing:.04em;color:var(--white)}
+  .mapbtn svg{width:1.25rem;height:1.25rem;color:var(--orange-soft)}
+  .mapbtn:hover,.mapbtn:active{border-color:var(--orange);color:var(--orange-soft)}
+  .acc{margin-top:1.5rem;border-top:1px solid var(--line)}
+  .acc__item{border-bottom:1px solid var(--line-2)}
+  .acc__btn{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:.95rem 0;font-family:var(--serif);font-size:.9375rem;color:var(--white);text-align:left}
+  .acc__btn span{display:flex;align-items:center;gap:.6rem}
+  .acc__dot{width:4px;height:4px;border-radius:50%;background:var(--orange);flex:none}
+  .acc__icon{position:relative;width:12px;height:12px;flex:none}
+  .acc__icon::before,.acc__icon::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1px;background:var(--dim);transform:translate(-50%,-50%)}
+  .acc__icon::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s}
+  .acc__item.open .acc__icon::after{opacity:0}
+  .acc__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease)}
+  .acc__item.open .acc__panel{grid-template-rows:1fr}
+  .acc__inner{overflow:hidden}
+  .acc__body{padding:.1rem 0 1.1rem .95rem;font-size:.9375rem;line-height:1.85;color:var(--dim)}
+  .acc__body p{margin:0 0 .55rem}
+  .acc__body p:last-child{margin-bottom:0}
+  .acc__body strong{font-weight:400;color:var(--white)}
+
+  /* rsvp + account */
+  .rsvp{margin-top:1.3rem;padding:1.6rem 1.1rem;border:1px solid var(--line);background:rgba(255,255,255,.025);text-align:center}
+  .rsvp__kicker{margin:0 0 .65rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange-soft)}
+  .rsvp p.body{margin:0;font-size:.9375rem;line-height:1.9;color:var(--dim)}
+  .rsvp__btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;margin-top:1.1rem;min-height:3rem;padding:.6rem 1.5rem;
+    background:var(--orange);color:#150C07;border-radius:2px;font-family:var(--sans);font-size:.9375rem;font-weight:600;letter-spacing:.06em}
+  .rsvp__btn:hover,.rsvp__btn:active{background:var(--orange-soft)}
+  .rsvp__btn svg{width:1rem;height:1rem}
+  .acct-note{margin:0 0 .9rem;font-size:.875rem;color:var(--dim-2)}
+  .acct__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem}
+  .acct__num{font-family:var(--sans);font-size:.9375rem;letter-spacing:.04em;color:var(--white)}
+  .acct__num small{display:block;font-family:var(--serif);font-size:.8125rem;color:var(--dim-2);letter-spacing:0;margin-top:.15rem}
+  .acct__copy{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border:1px solid var(--line);
+    font-family:var(--sans);font-size:.8125rem;color:var(--dim)}
+  .acct__copy svg{width:.95rem;height:.95rem}
+  .acct__copy:hover,.acct__copy:active{border-color:var(--orange);color:var(--orange-soft)}
+
+  footer{margin-top:3.6rem;padding:2.8rem 0 calc(2.8rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center}
+  .foot__script{font-family:var(--script);font-size:2.2rem;color:#fff;margin:0;line-height:1.2}
+  .foot__names{margin:.6rem 0 0;font-family:var(--sans);font-size:.8125rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+  .foot__when{margin:.3rem 0 0;font-family:var(--display);font-style:italic;font-size:.9375rem;color:var(--dim-2)}
+  .foot__note{margin:1.4rem auto 0;max-width:22rem;font-size:.8125rem;line-height:1.8;color:rgba(245,241,234,.4)}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom));transform:translate(-50%,1.4rem);z-index:120;
+    max-width:calc(100% - 2rem);padding:.7rem 1.1rem;border-radius:2px;background:rgba(245,241,234,.96);color:#141110;
+    font-family:var(--sans);font-size:.875rem;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:150;display:none;align-items:flex-end;justify-content:center;background:rgba(6,5,4,.72);backdrop-filter:blur(3px)}
+  .modal.open{display:flex}
+  .modal__box{width:100%;max-width:var(--maxw);max-height:92vh;overflow-y:auto;background:var(--night-2);border-top:1px solid var(--line);
+    padding:1.4rem var(--pad) calc(1.5rem + env(safe-area-inset-bottom));border-radius:3px 3px 0 0;animation:sheet .3s var(--ease)}
+  @keyframes sheet{from{transform:translateY(1.6rem);opacity:.6}to{transform:none;opacity:1}}
+  .modal__head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--line-2)}
+  .modal__sub{margin:0;font-family:var(--sans);font-size:.8125rem;letter-spacing:.22em;text-transform:uppercase;color:var(--orange)}
+  .modal__title{margin:.2rem 0 0;font-family:var(--serif);font-size:1.1875rem;font-weight:300}
+  .modal__close{font-size:1.5rem;line-height:1;padding:.2rem .3rem;color:var(--dim)}
+  .modal__desc{margin:.85rem 0 0;font-size:.875rem;color:var(--dim-2);line-height:1.75}
+  .form{margin-top:1.1rem}
+  .field{margin-bottom:1rem;border:0;padding:0}
+  .field label,.field__label{display:block;font-family:var(--sans);font-size:.8125rem;letter-spacing:.08em;color:var(--dim);margin-bottom:.4rem}
+  .input,.select,.textarea{width:100%;min-height:2.85rem;padding:.6rem .75rem;border:1px solid var(--line);background:rgba(255,255,255,.04);
+    border-radius:2px;font-family:var(--sans);font-size:.9375rem;color:var(--white)}
+  .textarea{min-height:5.5rem;resize:vertical;line-height:1.7}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+  .seg label{margin:0;display:block}
+  .seg input{position:absolute;opacity:0;width:0;height:0}
+  .seg span{display:flex;align-items:center;justify-content:center;min-height:2.75rem;border:1px solid var(--line);
+    font-family:var(--sans);font-size:.875rem;color:var(--dim)}
+  .seg input:checked + span{border-color:var(--orange);background:var(--orange);color:#150C07;font-weight:600}
+  .seg input:focus-visible + span{outline:2px solid var(--orange);outline-offset:2px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .form-note{margin:.9rem 0 0;font-size:.8125rem;line-height:1.7;color:var(--dim-2)}
+  .submit{width:100%;margin-top:1rem;min-height:3rem;background:var(--orange);color:#150C07;border-radius:2px;
+    font-family:var(--sans);font-size:.9375rem;font-weight:600;letter-spacing:.06em}
+  .submit:hover,.submit:active{background:var(--orange-soft)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:160;display:none;background:rgba(4,3,3,.98)}
+  .lb.open{display:block}
+  .lb img{width:100%;height:100%;object-fit:contain}
+  .lb__top{position:absolute;top:calc(.9rem + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+    padding:0 1.1rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:.16em;color:rgba(255,255,255,.8)}
+  .lb__close{font-size:1.6rem;line-height:1;color:#fff;padding:.2rem .3rem}
+  .lb__nav{position:absolute;bottom:calc(1.2rem + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:1rem}
+  .lb__nav button{min-width:3.6rem;min-height:2.75rem;border:1px solid rgba(255,255,255,.32);color:#fff;font-family:var(--sans);font-size:.8125rem;letter-spacing:.1em}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#invitation">본문으로 건너뛰기</a>
+
+<header class="hero">
+  <div class="hero__media"><img src="../invite-v5/images/hero-night.jpg" alt="상하이 야경 거리에서 손을 잡고 걷는 두 사람" fetchpriority="high"></div>
+  <div class="hero__veil"></div>
+  <div class="hero__inner">
+    <div class="cover__kicker"><span>The Wedding Issue</span><span>No. 01 / 2027</span></div>
+
+    <div class="masthead">
+      <p class="masthead__issue">The Wedding Issue</p>
+      <p class="masthead__title">Tonight</p>
+      <div class="masthead__rule" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero__mid">
+      <h1 class="headline"><span>And so</span><span>it begins</span></h1>
+      <p class="couple"><b>+</b><span>이종완 · 배현아</span></p>
+    </div>
+
+    <div class="hero__foot">
+      <div>
+        <p class="hero__when">2027.03.06 · Sat 14:00</p>
+        <p class="hero__where">노비아갈라 전자관 벨라지오홀</p>
+      </div>
+      <a class="cue" href="#contents">Contents<i aria-hidden="true"></i></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="contents" id="contents" aria-label="목차">
+    <div class="contents__head">
+      <h2 class="contents__title">In this issue</h2>
+      <span class="contents__no">Contents</span>
+    </div>
+    <ol class="toc">
+      <li><a href="#invitation"><span class="n">01</span><span class="t">초대의 글</span><span class="e">Invitation</span></a></li>
+      <li><a href="#day"><span class="n">02</span><span class="t">예식 일정</span><span class="e">The Day</span></a></li>
+      <li><a href="#gallery"><span class="n">03</span><span class="t">우리의 순간</span><span class="e">The Film</span></a></li>
+      <li><a href="#location"><span class="n">04</span><span class="t">오시는 길</span><span class="e">Location</span></a></li>
+      <li><a href="#rsvp"><span class="n">05</span><span class="t">참석 여부</span><span class="e">R.S.V.P</span></a></li>
+      <li><a href="#account"><span class="n">06</span><span class="t">마음 전하실 곳</span><span class="e">With Love</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="sec" id="invitation" aria-labelledby="s1">
+    <div class="sec__head">
+      <span class="sec__num">01</span>
+      <h2 class="sec__title" id="s1">초대의 글</h2>
+      <span class="sec__en">Invitation</span>
+    </div>
+
+    <p class="pull">서로의 계절을 함께 보내기로<br>마음을 정했습니다.</p>
+
+    <div class="letter">
+      <p>처음 마주 앉던 날의 어색함도, 아무 일 없는 저녁에 나누던 시시한 이야기도 이제는 둘의 하루가 되었습니다.</p>
+      <p>같이 걷는 길이 조금 멀어도 괜찮다는 걸 알게 되었고, 그 길을 평생 함께 걷기로 했습니다.</p>
+      <p>귀한 걸음으로 저희의 첫걸음을 지켜봐 주시면 <strong>더없는 기쁨이 되겠습니다.</strong></p>
+    </div>
+
+    <div class="byname">
+      <div class="bn">
+        <p class="bn__role">Groom</p>
+        <p class="bn__name">이종완</p>
+        <p class="bn__of">이○○ · ○○○의 아들</p>
+      </div>
+      <div class="bn">
+        <p class="bn__role">Bride</p>
+        <p class="bn__name">배현아</p>
+        <p class="bn__of">배○○ · ○○○의 딸</p>
+      </div>
+    </div>
+
+    <figure class="spread">
+      <img src="../invite-v5/images/g07.jpg" alt="흑백으로 담은 창턱 앞 두 사람" loading="lazy">
+      <figcaption><span>Fig. 01 — Shanghai</span><span>B/W</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="day" aria-labelledby="s2">
+    <div class="sec__head">
+      <span class="sec__num">02</span>
+      <h2 class="sec__title" id="s2">예식 일정</h2>
+      <span class="sec__en">The Day</span>
+    </div>
+
+    <div class="day">
+      <p class="day__en">Saturday, March 2027</p>
+      <p class="day__num">03<em>.</em>06</p>
+      <p class="day__time">2:00 PM · 오후 두 시</p>
+      <p class="day__place">대구 북구 유통단지로 45<br>노비아갈라 전자관 벨라지오홀</p>
+    </div>
+
+    <div class="cal">
+      <div class="cal__head"><span class="cal__m">March</span><span class="cal__y">2027</span></div>
+      <div class="cal__grid" role="table" aria-label="2027년 3월 달력">
+        <span class="cal__dow" role="columnheader">일</span><span class="cal__dow" role="columnheader">월</span><span class="cal__dow" role="columnheader">화</span><span class="cal__dow" role="columnheader">수</span><span class="cal__dow" role="columnheader">목</span><span class="cal__dow" role="columnheader">금</span><span class="cal__dow" role="columnheader">토</span>
+        <span class="cal__d cal__d--out">28</span><span class="cal__d cal__d--out">1</span><span class="cal__d">2</span><span class="cal__d">3</span><span class="cal__d">4</span><span class="cal__d">5</span><span class="cal__d cal__d--on" aria-current="date" aria-label="3월 6일 토요일, 예식일">6</span>
+        <span class="cal__d">7</span><span class="cal__d">8</span><span class="cal__d">9</span><span class="cal__d">10</span><span class="cal__d">11</span><span class="cal__d">12</span><span class="cal__d">13</span>
+        <span class="cal__d">14</span><span class="cal__d">15</span><span class="cal__d">16</span><span class="cal__d">17</span><span class="cal__d">18</span><span class="cal__d">19</span><span class="cal__d">20</span>
+        <span class="cal__d">21</span><span class="cal__d">22</span><span class="cal__d">23</span><span class="cal__d">24</span><span class="cal__d">25</span><span class="cal__d">26</span><span class="cal__d">27</span>
+        <span class="cal__d">28</span><span class="cal__d">29</span><span class="cal__d">30</span><span class="cal__d">31</span><span class="cal__d cal__d--out">1</span><span class="cal__d cal__d--out">2</span><span class="cal__d cal__d--out">3</span>
+      </div>
+      <p class="cal__cap">토요일 오후 두 시, 벨라지오홀</p>
+    </div>
+
+    <div class="acts">
+      <button class="act act--fill" type="button" data-ics>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        캘린더에 저장
+      </button>
+      <button class="act" type="button" data-big aria-pressed="false">큰 글씨 보기</button>
+      <a class="act" href="#location">오시는 길</a>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery" aria-labelledby="s3">
+    <div class="sec__head">
+      <span class="sec__num">03</span>
+      <h2 class="sec__title" id="s3">우리의 순간</h2>
+      <span class="sec__en">The Film</span>
+    </div>
+    <p style="margin:0 0 .2rem;color:var(--dim-2);font-size:.9375rem">상하이에서 담은 열 장의 필름. 옆으로 넘겨 보세요.</p>
+  </section>
+
+  <div class="film-wrap" role="group" aria-label="상하이 스냅 사진 10장">
+    <div class="film__label"><span>Shanghai, 2026</span><span>10 Frames</span></div>
+    <div class="film" id="film">
+      <figure class="frame"><img src="../invite-v5/images/g01.jpg" alt="동방명주 야경 앞에서 손을 잡고 걷는 두 사람" loading="lazy"><figcaption>01</figcaption></figure>
+      <figure class="frame frame--land"><img src="../invite-v5/images/g02.jpg" alt="잔디 언덕에서 베일을 날리며 걷는 두 사람" loading="lazy"><figcaption>02</figcaption></figure>
+      <figure class="frame"><img src="../invite-v5/images/g03.jpg" alt="푸른 잔디밭에서 마주 보고 웃는 두 사람" loading="lazy"><figcaption>03</figcaption></figure>
+      <figure class="frame"><img src="../invite-v5/images/g04.jpg" alt="공원에서 입을 맞추는 두 사람" loading="lazy"><figcaption>04</figcaption></figure>
+      <figure class="frame"><img src="../invite-v5/images/g05.jpg" alt="붉은 벽돌 앞에서 꽃을 건네며 무릎 꿇은 순간" loading="lazy"><figcaption>05</figcaption></figure>
+      <figure class="frame"><img src="../invite-v5/images/g06.jpg" alt="따뜻한 조명 아래에서 반지를 보여 주는 두 사람" loading="lazy"><figcaption>06</figcaption></figure>
+      <figure class="frame"><img src="../invite-v5/images/g07.jpg" alt="흑백으로 담은 창턱 앞 두 사람" loading="lazy"><figcaption>07</figcaption></figure>
+      <figure class="frame"><img src="../invite-v5/images/g08.jpg" alt="풀밭 거울 프레임에 비친 두 사람" loading="lazy"><figcaption>08</figcaption></figure>
+      <figure class="frame"><img src="../invite-v5/images/g09.jpg" alt="민트색 타일 벽 앞에 나란히 앉은 두 사람" loading="lazy"><figcaption>09</figcaption></figure>
+      <figure class="frame"><img src="../invite-v5/images/g10.jpg" alt="자판기 앞에서 선글라스를 만지작거리는 두 사람" loading="lazy"><figcaption>10</figcaption></figure>
+    </div>
+    <p class="film__hint">옆으로 넘기면 이어집니다 · 사진을 누르면 크게 볼 수 있어요</p>
+  </div>
+
+  <section class="sec" id="location" aria-labelledby="s4">
+    <div class="sec__head">
+      <span class="sec__num">04</span>
+      <h2 class="sec__title" id="s4">오시는 길</h2>
+      <span class="sec__en">Location</span>
+    </div>
+
+    <h3 class="venue__name">노비아갈라 전자관</h3>
+    <p class="venue__hall">Bellagio Hall</p>
+
+    <dl class="addr">
+      <div><dt>도로명</dt><dd>대구 북구 유통단지로 45</dd></div>
+      <div><dt>지번</dt><dd>대구 북구 산격동 1621</dd></div>
+      <div><dt>좌표</dt><dd>35.9067° N · 128.6072° E</dd></div>
+    </dl>
+
+    <p class="alert"><b>북구 전자관점</b>입니다. 동구 동촌점과 위치가 다르니 오시는 길을 한 번 더 확인해 주세요.</p>
+
+    <button class="copy-addr" type="button" data-copy-addr>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+      주소 복사하기
+    </button>
+
+    <div class="mapbtns">
+      <a class="mapbtn" data-map="naver" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20V4l12 16V4"/></svg>
+        네이버지도
+      </a>
+      <a class="mapbtn" data-map="kakao" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12a8 8 0 1 1 16 0c0 4-4 7-8 9-4-2-8-5-8-9Z"/></svg>
+        카카오맵
+      </a>
+      <a class="mapbtn" data-map="tmap" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s6-6.2 6-11a6 6 0 1 0-12 0c0 4.8 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>
+        티맵
+      </a>
+    </div>
+
+    <div class="acc" aria-label="오시는 길 안내">
+      <div class="acc__item" data-acc>
+        <button class="acc__btn" type="button" aria-expanded="false" aria-controls="p1"><span><i class="acc__dot" aria-hidden="true"></i>주차</span><i class="acc__icon" aria-hidden="true"></i></button>
+        <div class="acc__panel" id="p1" aria-hidden="true"><div class="acc__inner"><div class="acc__body">
+          <p><strong>예식장이 있는 전자관 건물 주차장을 이용하실 수 있습니다.</strong></p>
+          <p>주차 위치와 무료 시간·요금은 예식장 확인 후 이 페이지에 정확히 반영하겠습니다.</p>
+          <p>토요일 오후에는 붐빌 수 있으니 조금 여유 있게 도착해 주세요.</p>
+        </div></div></div>
+      </div>
+      <div class="acc__item" data-acc>
+        <button class="acc__btn" type="button" aria-expanded="false" aria-controls="p2"><span><i class="acc__dot" aria-hidden="true"></i>대중교통</span><i class="acc__icon" aria-hidden="true"></i></button>
+        <div class="acc__panel" id="p2" aria-hidden="true"><div class="acc__inner"><div class="acc__body">
+          <p><strong>버스·지하철 노선과 정류장 안내는 예식장 확인 후 정확한 내용으로 반영하겠습니다.</strong></p>
+          <p>위 지도 버튼에서 지금 있는 곳에서 오는 대중교통 경로를 바로 확인하실 수 있습니다.</p>
+        </div></div></div>
+      </div>
+      <div class="acc__item" data-acc>
+        <button class="acc__btn" type="button" aria-expanded="false" aria-controls="p3"><span><i class="acc__dot" aria-hidden="true"></i>자가용</span><i class="acc__icon" aria-hidden="true"></i></button>
+        <div class="acc__panel" id="p3" aria-hidden="true"><div class="acc__inner"><div class="acc__body">
+          <p><strong>네비게이션에 ‘노비아갈라 전자관’으로 검색해 주세요.</strong></p>
+          <p>주소: 대구 북구 유통단지로 45 (동구 동촌점과 다른 곳입니다)</p>
+          <p>건물 주차장에 차를 두고 벨라지오홀로 오시면 됩니다.</p>
+        </div></div></div>
+      </div>
+      <div class="acc__item" data-acc>
+        <button class="acc__btn" type="button" aria-expanded="false" aria-controls="p4"><span><i class="acc__dot" aria-hidden="true"></i>예식장 안내</span><i class="acc__icon" aria-hidden="true"></i></button>
+        <div class="acc__panel" id="p4" aria-hidden="true"><div class="acc__inner"><div class="acc__body">
+          <p>예식은 노비아갈라 <strong>전자관점 벨라지오홀</strong>에서 올립니다.</p>
+          <p>예식장과 식사 장소가 나뉜 <strong>분리예식</strong>으로 진행되며, 위치는 당일 현장 안내를 따라 주세요.</p>
+          <p>층수와 상세 시설 안내는 예식장 확인 후 추가하겠습니다.</p>
+        </div></div></div>
+      </div>
+    </div>
+
+    <figure class="spread">
+      <img src="../invite-v5/images/g02.jpg" alt="잔디 언덕에서 베일을 날리며 걷는 두 사람" loading="lazy">
+      <figcaption><span>Fig. 02 — Before the day</span><span>Color</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="rsvp" aria-labelledby="s5">
+    <div class="sec__head">
+      <span class="sec__num">05</span>
+      <h2 class="sec__title" id="s5">참석 여부</h2>
+      <span class="sec__en">R.S.V.P</span>
+    </div>
+    <div class="rsvp">
+      <p class="rsvp__kicker">Reply</p>
+      <p class="body">자리에 함께해 주실 수 있는지 미리 알려 주시면<br>좌석과 식사 준비에 큰 도움이 됩니다.</p>
+      <button class="rsvp__btn" type="button" data-rsvp-open>
+        참석 여부 전하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="sec" id="account" aria-labelledby="s6">
+    <div class="sec__head">
+      <span class="sec__num">06</span>
+      <h2 class="sec__title" id="s6">마음 전하실 곳</h2>
+      <span class="sec__en">With Love</span>
+    </div>
+    <p class="acct-note">계좌번호는 공개 전에 정확한 번호로 반영합니다. (지금은 가림 처리)</p>
+    <div class="acc" aria-label="계좌 안내">
+      <div class="acc__item" data-acc>
+        <button class="acc__btn" type="button" aria-expanded="false" aria-controls="a1"><span><i class="acc__dot" aria-hidden="true"></i>신랑측 · 토스뱅크</span><i class="acc__icon" aria-hidden="true"></i></button>
+        <div class="acc__panel" id="a1" aria-hidden="true"><div class="acc__inner"><div class="acc__body">
+          <div class="acct__row">
+            <div class="acct__num">****-****-****<small>예금주 이종완</small></div>
+            <button class="acct__copy" type="button" data-copy="****-****-****" data-copy-label="신랑측 계좌번호">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              복사
+            </button>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="acc__item" data-acc>
+        <button class="acc__btn" type="button" aria-expanded="false" aria-controls="a2"><span><i class="acc__dot" aria-hidden="true"></i>신부측 · 신한은행</span><i class="acc__icon" aria-hidden="true"></i></button>
+        <div class="acc__panel" id="a2" aria-hidden="true"><div class="acc__inner"><div class="acc__body">
+          <div class="acct__row">
+            <div class="acct__num">***-***-******<small>예금주 배현아</small></div>
+            <button class="acct__copy" type="button" data-copy="***-***-******" data-copy-label="신부측 계좌번호">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+              복사
+            </button>
+          </div>
+        </div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="foot__script">And so it begins</p>
+  <p class="foot__names">이종완 · 배현아</p>
+  <p class="foot__when">2027. 03. 06. SAT · 2:00 PM</p>
+  <p class="foot__note">혼주 성함과 계좌번호는 확인 후 반영합니다. 사진은 상하이에서 담은 스냅입니다.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle" aria-hidden="true">
+  <div class="modal__box">
+    <div class="modal__head">
+      <div>
+        <p class="modal__sub">R.S.V.P</p>
+        <h2 class="modal__title" id="rsvpTitle">참석 여부 전하기</h2>
+      </div>
+      <button class="modal__close" type="button" data-rsvp-close aria-label="닫기">×</button>
+    </div>
+    <p class="modal__desc">성함과 인원을 남겨 주세요.</p>
+    <form class="form" id="rsvpForm" novalidate>
+      <div class="field">
+        <label for="rsvpName">성함</label>
+        <input class="input" id="rsvpName" name="name" type="text" autocomplete="name" placeholder="성함을 적어 주세요">
+      </div>
+      <fieldset class="field">
+        <legend class="field__label">참석 여부</legend>
+        <div class="seg">
+          <label><input type="radio" name="attend" value="참석" checked><span>참석합니다</span></label>
+          <label><input type="radio" name="attend" value="불참"><span>어렵습니다</span></label>
+        </div>
+      </fieldset>
+      <div class="field-row">
+        <div class="field">
+          <label for="rsvpSide">구분</label>
+          <select class="select" id="rsvpSide" name="side"><option>신랑측</option><option>신부측</option></select>
+        </div>
+        <div class="field">
+          <label for="rsvpCount">동반 인원</label>
+          <select class="select" id="rsvpCount" name="count"><option>본인만</option><option>2명</option><option>3명</option><option>4명</option><option>5명 이상</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rsvpMsg">전하실 말씀 (선택)</label>
+        <textarea class="textarea" id="rsvpMsg" name="message" placeholder="축하의 한마디를 남겨 주세요"></textarea>
+      </div>
+      <p class="form-note">지금은 접수 연결 전이라 작성한 내용이 실제로 전송되지는 않습니다.</p>
+      <button class="submit" type="submit">남기기</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="tmapModal" role="dialog" aria-modal="true" aria-labelledby="tmapTitle" aria-hidden="true">
+  <div class="modal__box">
+    <div class="modal__head">
+      <div>
+        <p class="modal__sub">Navigation</p>
+        <h2 class="modal__title" id="tmapTitle">티맵으로 길안내</h2>
+      </div>
+      <button class="modal__close" type="button" data-tmap-close aria-label="닫기">×</button>
+    </div>
+    <p class="modal__desc">티맵 앱이 설치되어 있으면 앱에서 바로 길안내가 시작됩니다. 앱이 없다면 아래 지도 앱을 이용해 주세요.</p>
+    <a class="submit" style="display:flex;align-items:center;justify-content:center;text-decoration:none" data-tmap-go href="#">티맵 앱 열기</a>
+    <p class="form-note" id="tmapNote" hidden>티맵이 열리지 않았습니다. 카카오맵이나 네이버지도를 이용해 주세요.</p>
+    <div style="display:flex;gap:.5rem;margin-top:.9rem">
+      <a class="act" style="flex:1" data-map="naver" href="#" target="_blank" rel="noopener">네이버지도</a>
+      <a class="act" style="flex:1" data-map="kakao" href="#" target="_blank" rel="noopener">카카오맵</a>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기" aria-hidden="true">
+  <img id="lbImg" src="" alt="">
+  <div class="lb__top"><span id="lbNum">01 / 10</span><button class="lb__close" type="button" data-lb-close aria-label="닫기">×</button></div>
+  <div class="lb__nav">
+    <button type="button" data-lb-prev>이전</button>
+    <button type="button" data-lb-next>다음</button>
+  </div>
+</div>
+
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.remove("no-js");
+
+  var EVENT = {
+    iso: "2027-03-06T14:00:00+09:00",
+    start: "20270306T050000Z",
+    end: "20270306T070000Z",
+    title: "이종완 · 배현아 결혼식",
+    place: "대구 북구 유통단지로 45 노비아갈라 전자관 벨라지오홀",
+    lat: 35.90668497861789,
+    lng: 128.60720889644583
+  };
+
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+  }
+
+  var MAPS = {
+    naver: "https://map.naver.com/p/search/" + encodeURIComponent("대구 북구 노비아갈라 전자관"),
+    kakao: "https://map.kakao.com/link/to/" + encodeURIComponent("노비아갈라 전자관") + "," + EVENT.lat + "," + EVENT.lng,
+    tmap: "tmap://route?goalname=" + encodeURIComponent("노비아갈라 전자관") + "&goalx=" + EVENT.lng + "&goaly=" + EVENT.lat
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-map]"), function (el) {
+    var kind = el.getAttribute("data-map");
+    if (MAPS[kind]) el.setAttribute("href", MAPS[kind]);
+  });
+
+  var tmapModal = document.getElementById("tmapModal");
+  var tmapGo = document.querySelector("[data-tmap-go]");
+  var tmapNote = document.getElementById("tmapNote");
+  var tmapTimer = null;
+  function openTmap() {
+    tmapNote.hidden = true;
+    tmapGo.setAttribute("href", MAPS.tmap);
+    tmapModal.classList.add("open");
+    tmapModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeTmap() {
+    tmapModal.classList.remove("open");
+    tmapModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    clearTimeout(tmapTimer);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-map="tmap"]'), function (el) {
+    el.addEventListener("click", function (e) { e.preventDefault(); openTmap(); });
+  });
+  if (tmapGo) {
+    tmapGo.addEventListener("click", function () {
+      clearTimeout(tmapTimer);
+      tmapTimer = setTimeout(function () { if (document.visibilityState === "visible") tmapNote.hidden = false; }, 1500);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tmap-close]"), function (b) { b.addEventListener("click", closeTmap); });
+  tmapModal.addEventListener("click", function (e) { if (e.target === tmapModal) closeTmap(); });
+
+  var bigButtons = document.querySelectorAll("[data-big]");
+  function setBig(on) {
+    document.documentElement.classList.toggle("lg", on);
+    Array.prototype.forEach.call(bigButtons, function (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    try { localStorage.setItem("invite-v6-big", on ? "1" : "0"); } catch (e) {}
+    toast(on ? "글씨를 크게 표시합니다." : "기본 크기로 돌아왔습니다.");
+  }
+  var savedBig = false;
+  try { savedBig = localStorage.getItem("invite-v6-big") === "1"; } catch (e) {}
+  if (savedBig) setBig(true);
+  Array.prototype.forEach.call(bigButtons, function (b) {
+    b.addEventListener("click", function () { setBig(!document.documentElement.classList.contains("lg")); });
+  });
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function icsStamp() {
+    var d = new Date();
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + "Z";
+  }
+  function fold(line) {
+    var enc = new TextEncoder(), out = "", cur = "", bytes = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i), b = enc.encode(ch).length;
+      if (bytes + b > 72) { out += cur + "\r\n "; cur = ""; bytes = 0; }
+      cur += ch; bytes += b;
+    }
+    return out + cur;
+  }
+  function buildIcs() {
+    return [
+      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Jongwan Hyuna//Wedding Invitation//KO","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+      "BEGIN:VEVENT","UID:wedding-20270306-jongwan-hyuna@invitation.local","DTSTAMP:" + icsStamp(),
+      "DTSTART:" + EVENT.start,"DTEND:" + EVENT.end,"SUMMARY:" + EVENT.title,"LOCATION:" + EVENT.place,
+      "DESCRIPTION:2027년 3월 6일 토요일 오후 2시\\n대구 북구 노비아갈라 전자관 벨라지오홀",
+      "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:" + EVENT.title,"END:VALARM",
+      "END:VEVENT","END:VCALENDAR"
+    ].map(fold).join("\r\n");
+  }
+  function saveIcs() {
+    try {
+      var blob = new Blob(["\ufeff" + buildIcs()], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "wedding_20270306.ics";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      toast("캘린더 파일을 저장했습니다.");
+    } catch (e) { toast("캘린더 저장을 지원하지 않는 브라우저입니다."); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ics]"), function (b) { b.addEventListener("click", saveIcs); });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+    b.addEventListener("click", function () {
+      var value = b.getAttribute("data-copy") || "";
+      var label = b.getAttribute("data-copy-label") || "내용";
+      copyText(value).then(function (ok) { toast(ok ? label + "를 복사했습니다." : "복사가 되지 않았습니다. 길게 눌러 선택해 주세요."); });
+    });
+  });
+  var addrBtn = document.querySelector("[data-copy-addr]");
+  if (addrBtn) addrBtn.addEventListener("click", function () {
+    copyText("대구 북구 유통단지로 45 노비아갈라 전자관 벨라지오홀").then(function (ok) {
+      toast(ok ? "주소를 복사했습니다." : "복사가 되지 않았습니다.");
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-acc]"), function (item) {
+    var btn = item.querySelector(".acc__btn"), panel = item.querySelector(".acc__panel");
+    function sync() {
+      var open = item.classList.contains("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      if ("inert" in panel) panel.inert = !open;
+    }
+    sync();
+    btn.addEventListener("click", function () { item.classList.toggle("open"); sync(); });
+  });
+
+  var modal = document.getElementById("rsvpModal");
+  var form = document.getElementById("rsvpForm");
+  var nameInput = document.getElementById("rsvpName");
+  var lastFocus = null;
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(function () { nameInput.focus(); }, 300);
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  var openBtn = document.querySelector("[data-rsvp-open]");
+  if (openBtn) openBtn.addEventListener("click", openModal);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rsvp-close]"), function (b) { b.addEventListener("click", closeModal); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!nameInput.value.trim()) { nameInput.focus(); toast("성함을 먼저 적어 주세요."); return; }
+    closeModal(); form.reset();
+    toast("화면 확인용입니다. 접수 연결 전이라 실제로 전송되지는 않습니다.");
+  });
+
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbNum = document.getElementById("lbNum");
+  var figures = Array.prototype.slice.call(document.querySelectorAll(".frame"));
+  var idx = 0;
+  function showLb(i) {
+    idx = (i + figures.length) % figures.length;
+    var img = figures[idx].querySelector("img");
+    lbImg.src = img.getAttribute("src");
+    lbImg.alt = img.getAttribute("alt") || "";
+    lbNum.textContent = pad(idx + 1) + " / " + pad(figures.length);
+  }
+  function openLb(i) {
+    showLb(i);
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLb() {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  figures.forEach(function (f, i) {
+    f.style.cursor = "zoom-in";
+    f.addEventListener("click", function () { openLb(i); });
+  });
+  document.querySelector("[data-lb-close]").addEventListener("click", closeLb);
+  document.querySelector("[data-lb-prev]").addEventListener("click", function () { showLb(idx - 1); });
+  document.querySelector("[data-lb-next]").addEventListener("click", function () { showLb(idx + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  var touchX = null;
+  lb.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) showLb(idx + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (lb.classList.contains("open")) closeLb();
+      if (modal.classList.contains("open")) closeModal();
+      if (tmapModal.classList.contains("open")) closeTmap();
+    }
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "ArrowRight") showLb(idx + 1);
+    if (e.key === "ArrowLeft") showLb(idx - 1);
+  });
+
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var targets = document.querySelectorAll(".sec__head, .pull, .letter, .byname, .day, .cal, .mapbtns, .acc, .rsvp, .spread, .toc");
+    Array.prototype.forEach.call(targets, function (el) { el.classList.add("reveal"); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+    Array.prototype.forEach.call(targets, function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
