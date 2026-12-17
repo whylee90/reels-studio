@@ -157,7 +157,6 @@
   .shot figcaption{display:flex;justify-content:space-between;gap:.6rem;margin-top:.55rem;
     font-family:var(--sans);font-size:.8125rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
   .gal-hint{margin:.85rem var(--pad) 0;font-family:var(--sans);font-size:.8125rem;letter-spacing:.06em;color:var(--gray)}
-  .gal-note{margin:1.15rem 0 0;text-align:center;font-size:.8125rem;color:var(--gray);letter-spacing:.02em}
 
   /* 04 location */
   .venue__name{margin:0;font-family:var(--serif);font-size:1.3125rem;font-weight:400;letter-spacing:-.005em}
@@ -404,7 +403,6 @@
       <p class="gal-hint">옆으로 넘겨 보세요 · 사진은 눌러서 크게 볼 수 있어요</p>
     </div>
   </section>
-  <p class="gal-note wrap">상하이에서 담은 열 장의 순간</p>
 
   <!-- 04 LOCATION -->
   <section class="sec" id="location" aria-labelledby="s4">
@@ -420,7 +418,6 @@
     <dl class="addr">
       <div><dt>도로명</dt><dd>대구 북구 유통단지로 45</dd></div>
       <div><dt>지번</dt><dd>대구 북구 산격동 1621</dd></div>
-      <div><dt>좌표</dt><dd>35.9067° N · 128.6072° E</dd></div>
     </dl>
 
     <p class="alert"><b>북구 전자관점</b>입니다. 동구 동촌점과 위치가 다르니 오시는 길을 한 번 더 확인해 주세요.</p>
@@ -894,7 +891,7 @@
 
   /* reveal */
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var targets = document.querySelectorAll(".sec__head, .pull, .letter, .couple-cards, .day, .cal, .mapbtns, .acc, .rsvp, .gal-note");
+    var targets = document.querySelectorAll(".sec__head, .pull, .letter, .couple-cards, .day, .cal, .mapbtns, .acc, .rsvp");
     Array.prototype.forEach.call(targets, function (el) { el.classList.add("reveal"); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
