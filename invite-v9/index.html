@@ -64,7 +64,7 @@
   /* ═════════ HERO — 모던 포스터 · 폴라로이드 에디토리얼 ═════════ */
   .poster{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
     background:linear-gradient(180deg,#FFFFFF 0%,#FDFCF9 58%,#F7F4EE 100%);
-    padding:calc(env(safe-area-inset-top) + 1.15rem) 0 calc(env(safe-area-inset-bottom) + 1.15rem)}
+    padding:calc(env(safe-area-inset-top) + 1.6rem) 0 calc(env(safe-area-inset-bottom) + 1.15rem)}
   .poster::after{content:"";position:absolute;inset:.55rem;border:1px solid var(--line);pointer-events:none}
   .poster__inner{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;
     width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
@@ -84,14 +84,14 @@
   .poster__num{margin:.1rem 0 0;font-family:var(--display);font-weight:300;font-size:clamp(2.7rem,12.6vw,3.4rem);line-height:1;letter-spacing:.01em;color:var(--ink)}
   .poster__num span{color:var(--accent);margin:0 .04em}
   .poster__time{margin:.15rem 0 0;font-family:var(--sans);font-size:.8125rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
-  .polaroid{flex:0 0 auto;width:6.2rem;margin:0 .15rem 0 0;padding:.34rem .34rem .1rem;background:#fff;
+  .polaroid{flex:0 0 auto;width:6.6rem;margin:0 .15rem 0 0;padding:.34rem .34rem .1rem;background:#fff;
     border:1px solid var(--line);box-shadow:0 10px 20px rgba(20,18,16,.14);transform:rotate(3.5deg)}
   .polaroid__img{overflow:hidden;background:#EFEBE3}
   .polaroid__img img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;object-position:50% 60%}
   .polaroid figcaption{margin:.22rem 0 .05rem;text-align:center;font-family:var(--display);font-style:italic;
     font-size:.8125rem;letter-spacing:.04em;color:var(--gray)}
   .poster__names{margin:.95rem 0 0;padding-top:.75rem;border-top:1px solid var(--ink);
-    font-family:var(--serif);font-weight:400;font-size:1.4375rem;letter-spacing:.16em;line-height:1.5;color:var(--ink)}
+    font-family:var(--serif);font-weight:400;font-size:1.5rem;letter-spacing:.18em;line-height:1.5;color:var(--ink)}
   .poster__names i{font-style:normal;color:var(--accent);margin:0 .2rem}
   .poster__venue{margin:.25rem 0 0;font-family:var(--sans);font-size:.8125rem;letter-spacing:.06em;color:var(--gray);line-height:1.7}
   .poster__cue{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;padding:.55rem 0 .1rem;
@@ -180,9 +180,9 @@
   .addr div{display:grid;grid-template-columns:4.6rem 1fr;gap:.6rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
   .addr dt{font-family:var(--sans);font-size:.8125rem;letter-spacing:.1em;color:var(--gray);text-transform:uppercase}
   .addr dd{margin:0;font-size:.9375rem;line-height:1.7;color:var(--ink)}
-  .alert{display:flex;gap:.6rem;margin:0 0 1.25rem;padding:.85rem .9rem;background:var(--paper-2);border:1px solid var(--sand);
+  .alert{display:block;margin:0 0 1.25rem;padding:.85rem .9rem;background:var(--paper-2);border:1px solid var(--sand);
     font-size:.875rem;line-height:1.8;color:#5D4630}
-  .alert b{font-weight:600;color:var(--ink)}
+  .alert b{font-weight:600;color:var(--ink);margin-right:.15em}
   .copy-addr{display:inline-flex;align-items:center;gap:.45rem;margin-top:.95rem;padding:.5rem .1rem;
     font-family:var(--sans);font-size:.875rem;letter-spacing:.04em;color:var(--ink-2);border-bottom:1px solid var(--ink)}
   .copy-addr svg{width:1rem;height:1rem}
