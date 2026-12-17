@@ -144,9 +144,20 @@
   .act--fill:hover,.act--fill:active{background:var(--orange);border-color:var(--orange);color:#fff}
   .act svg{width:.95rem;height:.95rem;flex:none}
 
+  /* sticky utility bar right below hero */
+  .util-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+    padding:.55rem var(--pad);background:rgba(252,250,246,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-2)}
+  .util-bar__label{font-family:var(--sans);font-size:.8125rem;letter-spacing:.08em;color:var(--gray)}
+  .util-bar__btns{display:flex;align-items:center;gap:.45rem}
+  .util-btn{display:inline-flex;align-items:center;gap:.3rem;min-height:2.25rem;padding:.35rem .75rem;
+    border:1px solid var(--line);border-radius:999px;background:var(--paper);
+    font-family:var(--sans);font-size:.8125rem;letter-spacing:.02em;color:var(--ink);transition:background .18s,color .18s}
+  .util-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
   /* 03 gallery — white swipe cards */
   .gal-wrap{margin:1.6rem calc(var(--pad) * -1) 0;overflow:hidden}
-  .gal{display:flex;gap:.7rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  .gal{display:flex;align-items:flex-end;gap:.7rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
     padding:.2rem var(--pad) .35rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .gal::-webkit-scrollbar{display:none}
   .shot{flex:0 0 auto;scroll-snap-align:center;margin:0;width:72vw;max-width:18rem}
@@ -165,7 +176,7 @@
   .addr div{display:grid;grid-template-columns:4.2rem 1fr;gap:.6rem;padding:.6rem 0;border-bottom:1px solid var(--line-2)}
   .addr dt{font-family:var(--sans);font-size:.8125rem;letter-spacing:.1em;color:var(--gray);text-transform:uppercase}
   .addr dd{margin:0;font-size:.9375rem;line-height:1.7;color:var(--ink)}
-  .alert{display:flex;gap:.6rem;margin:1.3rem 0 0;padding:.85rem .9rem;background:#FFF3EC;border-left:2px solid var(--orange);
+  .alert{display:flex;gap:.6rem;margin:0 0 1.25rem;padding:.85rem .9rem;background:#FFF3EC;border-left:2px solid var(--orange);
     font-size:.875rem;line-height:1.75;color:#7A3A1B}
   .alert b{font-weight:500;color:#5E2B12}
   .copy-addr{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;padding:.5rem .1rem;
@@ -295,7 +306,7 @@
 
     <div class="hero__foot">
       <div>
-        <p class="hero__when">2027.03.06 · Sat 14:00</p>
+        <p class="hero__when">2027.03.06 · Sat 14:00 · 토요일 오후 두 시</p>
         <p class="hero__where">노비아갈라 전자관 벨라지오홀</p>
       </div>
       <a class="cue" href="#invitation">Scroll<i aria-hidden="true"></i></a>
@@ -304,6 +315,13 @@
 </header>
 
 <main class="wrap">
+  <nav class="util-bar" aria-label="빠른 기능">
+    <span class="util-bar__label">안내 · 보기 설정</span>
+    <div class="util-bar__btns">
+      <button class="util-btn" type="button" data-big aria-pressed="false">가 큰 글씨</button>
+      <a class="util-btn" href="#location">오시는 길</a>
+    </div>
+  </nav>
 
   <!-- 01 INVITATION -->
   <section class="sec" id="invitation" aria-labelledby="s1">
@@ -412,6 +430,8 @@
       <span class="sec__en">Location</span>
     </div>
 
+    <p class="alert"><b>북구 전자관점</b>입니다. 동구 동촌점과 위치가 다르니 오시는 길을 한 번 더 확인해 주세요.</p>
+
     <h3 class="venue__name">노비아갈라 전자관</h3>
     <p class="venue__hall">Bellagio Hall</p>
 
@@ -419,8 +439,6 @@
       <div><dt>도로명</dt><dd>대구 북구 유통단지로 45</dd></div>
       <div><dt>지번</dt><dd>대구 북구 산격동 1621</dd></div>
     </dl>
-
-    <p class="alert"><b>북구 전자관점</b>입니다. 동구 동촌점과 위치가 다르니 오시는 길을 한 번 더 확인해 주세요.</p>
 
     <button class="copy-addr" type="button" data-copy-addr>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
