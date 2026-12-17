@@ -851,14 +851,29 @@
   document.querySelector("[data-lb-prev]").addEventListener("click", function () { showLb(idx - 1); });
   document.querySelector("[data-lb-next]").addEventListener("click", function () { showLb(idx + 1); });
   lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
-  var touchX = null;
-  lb.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", function (e) {
-    if (touchX === null) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 45) showLb(idx + (dx < 0 ? 1 : -1));
-    touchX = null;
+  var touchX = null, touchY = null, swipeAllowed = false;
+  function lbZoomed() {
+    return !!(window.visualViewport && window.visualViewport.scale > 1.02);
+  }
+  function lbResetSwipe() { swipeAllowed = false; touchX = null; touchY = null; }
+  /* 핀치 확대/축소나 확대 상태의 손가락 이동은 좌우 넘김으로 잡지 않는다 */
+  lb.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1 || lbZoomed()) { lbResetSwipe(); return; }
+    swipeAllowed = true;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
   }, { passive: true });
+  lb.addEventListener("touchmove", function (e) {
+    if (e.touches.length > 1 || lbZoomed()) lbResetSwipe();
+  }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (!swipeAllowed || e.touches.length !== 0 || e.changedTouches.length !== 1 || lbZoomed()) { lbResetSwipe(); return; }
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    lbResetSwipe();
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) showLb(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  lb.addEventListener("touchcancel", lbResetSwipe, { passive: true });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       if (lb.classList.contains("open")) closeLb();
