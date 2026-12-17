@@ -24,7 +24,7 @@
     } catch (e) {}
   });
   var p = new URLSearchParams(location.search);
-  if (p.get('u')) f.src = '../' + p.get('u') + '/';
+  if (p.get('u')) f.src = '../' + p.get('u') + '/' + (p.get('v') ? '?v=' + p.get('v') : '');
 </script>
 </body>
 </html>
