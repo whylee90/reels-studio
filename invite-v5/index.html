@@ -144,26 +144,19 @@
   .act--fill:hover,.act--fill:active{background:var(--orange);border-color:var(--orange);color:#fff}
   .act svg{width:.95rem;height:.95rem;flex:none}
 
-  /* 03 film gallery */
-  .film-wrap{margin:1.9rem calc(var(--pad) * -1) 0;background:var(--night);padding:1.35rem 0 1.1rem;position:relative;overflow:hidden}
-  .film-wrap::before,.film-wrap::after{content:"";position:absolute;left:0;right:0;height:9px;
-    background-image:radial-gradient(circle at 6px 4.5px, rgba(252,250,246,.42) 2.1px, transparent 2.6px);
-    background-size:15px 9px;background-repeat:repeat-x;opacity:.75}
-  .film-wrap::before{top:5px}
-  .film-wrap::after{bottom:5px}
-  .film__label{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:rgba(255,255,255,.7);
-    font-family:var(--sans);font-size:.8125rem;letter-spacing:.22em;text-transform:uppercase;padding:0 1.35rem .85rem}
-  .film{display:flex;gap:.55rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem 1.35rem 1.5rem;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .film::-webkit-scrollbar{display:none}
-  .frame{flex:0 0 auto;scroll-snap-align:center;position:relative;width:74vw;max-width:19rem;background:#0B0908;
-    border:1px solid rgba(255,255,255,.14);padding:0;margin:0;display:block}
-  .frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
-  .frame--land img{aspect-ratio:4/3}
-  .frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
-  .frame figcaption{position:absolute;left:.55rem;bottom:.45rem;font-family:var(--sans);font-size:.8125rem;
-    letter-spacing:.18em;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.8)}
-  .film__hint{margin:.2rem 0 0;padding:0 1.35rem;font-family:var(--sans);font-size:.8125rem;letter-spacing:.06em;color:rgba(255,255,255,.62)}
+  /* 03 gallery — white swipe cards */
+  .gal-wrap{margin:1.6rem calc(var(--pad) * -1) 0;overflow:hidden}
+  .gal{display:flex;gap:.7rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    padding:.2rem var(--pad) .35rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 auto;scroll-snap-align:center;margin:0;width:72vw;max-width:18rem}
+  .shot__img{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);
+    box-shadow:0 1px 12px rgba(25,21,18,.06)}
+  .shot img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+  .shot--land img{aspect-ratio:4/3}
+  .shot figcaption{display:flex;justify-content:space-between;gap:.6rem;margin-top:.55rem;
+    font-family:var(--sans);font-size:.8125rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+  .gal-hint{margin:.85rem var(--pad) 0;font-family:var(--sans);font-size:.8125rem;letter-spacing:.06em;color:var(--gray)}
   .gal-note{margin:1.15rem 0 0;text-align:center;font-size:.8125rem;color:var(--gray);letter-spacing:.02em}
 
   /* 04 location */
@@ -394,25 +387,24 @@
       <h2 class="sec__title" id="s3">우리의 순간</h2>
       <span class="sec__en">The Film</span>
     </div>
-  </section>
 
-  <div class="film-wrap" role="group" aria-label="상하이 스냅 사진 10장">
-    <div class="film__label"><span>Shanghai, 2026</span><span>10 Frames</span></div>
-    <div class="film" id="film">
-      <figure class="frame"><img src="images/g01.jpg" alt="동방명주 야경 앞에서 손을 잡고 걷는 두 사람" loading="lazy"><figcaption>01</figcaption></figure>
-      <figure class="frame frame--land"><img src="images/g02.jpg" alt="잔디 언덕에서 베일을 날리며 걷는 두 사람" loading="lazy"><figcaption>02</figcaption></figure>
-      <figure class="frame"><img src="images/g03.jpg" alt="푸른 잔디밭에서 마주 보고 웃는 두 사람" loading="lazy"><figcaption>03</figcaption></figure>
-      <figure class="frame"><img src="images/g04.jpg" alt="공원에서 입을 맞추는 두 사람" loading="lazy"><figcaption>04</figcaption></figure>
-      <figure class="frame"><img src="images/g05.jpg" alt="붉은 벽돌 앞에서 꽃을 건네며 무릎 꿇은 순간" loading="lazy"><figcaption>05</figcaption></figure>
-      <figure class="frame"><img src="images/g06.jpg" alt="따뜻한 조명 아래에서 반지를 보여 주는 두 사람" loading="lazy"><figcaption>06</figcaption></figure>
-      <figure class="frame"><img src="images/g07.jpg" alt="흑백으로 담은 창턱 앞 두 사람" loading="lazy"><figcaption>07</figcaption></figure>
-      <figure class="frame"><img src="images/g08.jpg" alt="풀밭 거울 프레임에 비친 두 사람" loading="lazy"><figcaption>08</figcaption></figure>
-      <figure class="frame"><img src="images/g09.jpg" alt="민트색 타일 벽 앞에 나란히 앉은 두 사람" loading="lazy"><figcaption>09</figcaption></figure>
-      <figure class="frame"><img src="images/g10.jpg" alt="자판기 앞에서 선글라스를 만지작거리는 두 사람" loading="lazy"><figcaption>10</figcaption></figure>
+    <div class="gal-wrap" role="group" aria-label="상하이 스냅 사진 10장">
+      <div class="gal" id="gal">
+        <figure class="shot"><div class="shot__img"><img src="images/g01.jpg" alt="동방명주 야경 앞에서 손을 잡고 걷는 두 사람" loading="lazy"></div><figcaption><span>Shanghai</span><span>01</span></figcaption></figure>
+        <figure class="shot shot--land"><div class="shot__img"><img src="images/g02.jpg" alt="잔디 언덕에서 베일을 날리며 걷는 두 사람" loading="lazy"></div><figcaption><span>Veil</span><span>02</span></figcaption></figure>
+        <figure class="shot"><div class="shot__img"><img src="images/g03.jpg" alt="푸른 잔디밭에서 마주 보고 웃는 두 사람" loading="lazy"></div><figcaption><span>Green</span><span>03</span></figcaption></figure>
+        <figure class="shot"><div class="shot__img"><img src="images/g04.jpg" alt="공원에서 입을 맞추는 두 사람" loading="lazy"></div><figcaption><span>Kiss</span><span>04</span></figcaption></figure>
+        <figure class="shot"><div class="shot__img"><img src="images/g05.jpg" alt="붉은 벽돌 앞에서 꽃을 건네며 무릎 꿇은 순간" loading="lazy"></div><figcaption><span>Propose</span><span>05</span></figcaption></figure>
+        <figure class="shot"><div class="shot__img"><img src="images/g06.jpg" alt="따뜻한 조명 아래에서 반지를 보여 주는 두 사람" loading="lazy"></div><figcaption><span>Ring</span><span>06</span></figcaption></figure>
+        <figure class="shot"><div class="shot__img"><img src="images/g07.jpg" alt="흑백으로 담은 창턱 앞 두 사람" loading="lazy"></div><figcaption><span>B/W</span><span>07</span></figcaption></figure>
+        <figure class="shot"><div class="shot__img"><img src="images/g08.jpg" alt="풀밭 거울 프레임에 비친 두 사람" loading="lazy"></div><figcaption><span>Mirror</span><span>08</span></figcaption></figure>
+        <figure class="shot"><div class="shot__img"><img src="images/g09.jpg" alt="민트색 타일 벽 앞에 나란히 앉은 두 사람" loading="lazy"></div><figcaption><span>Mint</span><span>09</span></figcaption></figure>
+        <figure class="shot"><div class="shot__img"><img src="images/g10.jpg" alt="자판기 앞에서 선글라스를 만지작거리는 두 사람" loading="lazy"></div><figcaption><span>Vending</span><span>10</span></figcaption></figure>
+      </div>
+      <p class="gal-hint">옆으로 넘기면 이어집니다 · 사진을 누르면 크게 볼 수 있어요</p>
     </div>
-    <p class="film__hint">옆으로 넘기면 이어집니다 · 사진을 누르면 크게 볼 수 있어요</p>
-  </div>
-  <p class="gal-note wrap">상하이에서 담은 열 장의 필름</p>
+  </section>
+  <p class="gal-note wrap">상하이에서 담은 열 장의 순간</p>
 
   <!-- 04 LOCATION -->
   <section class="sec" id="location" aria-labelledby="s4">
@@ -838,14 +830,14 @@
 
   /* lightbox */
   var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbNum = document.getElementById("lbNum");
-  var figures = Array.prototype.slice.call(document.querySelectorAll(".frame"));
+  var shots = Array.prototype.slice.call(document.querySelectorAll(".shot"));
   var idx = 0;
   function showLb(i) {
-    idx = (i + figures.length) % figures.length;
-    var img = figures[idx].querySelector("img");
+    idx = (i + shots.length) % shots.length;
+    var img = shots[idx].querySelector("img");
     lbImg.src = img.getAttribute("src");
     lbImg.alt = img.getAttribute("alt") || "";
-    lbNum.textContent = pad(idx + 1) + " / " + pad(figures.length);
+    lbNum.textContent = pad(idx + 1) + " / " + pad(shots.length);
   }
   function openLb(i) {
     showLb(i);
@@ -858,9 +850,9 @@
     lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
-  figures.forEach(function (f, i) {
-    f.style.cursor = "zoom-in";
-    f.addEventListener("click", function () { openLb(i); });
+  shots.forEach(function (s, i) {
+    s.style.cursor = "zoom-in";
+    s.addEventListener("click", function () { openLb(i); });
   });
   document.querySelector("[data-lb-close]").addEventListener("click", closeLb);
   document.querySelector("[data-lb-prev]").addEventListener("click", function () { showLb(idx - 1); });
