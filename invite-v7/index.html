@@ -57,25 +57,27 @@
   .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
 
   /* ═════ COVER ═════ */
-  .cover{position:relative;padding:calc(env(safe-area-inset-top) + 1.6rem) 0 1.2rem;background:var(--paper)}
-  .cover__inner{position:relative;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 0 0 0}
-  .portrait{margin:0 auto;width:calc(100% - 5.4rem);max-width:22rem;position:relative;overflow:hidden;background:var(--paper-2)}
+  .cover{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;
+    padding:calc(env(safe-area-inset-top) + 2rem) 0 1.4rem;background:var(--paper)}
+  .cover__inner{position:relative;width:100%;max-width:var(--maxw);margin:0 auto}
+  .cover__frame{position:relative;padding:0 2.35rem}
+  .portrait{margin:0 auto;width:100%;position:relative;overflow:hidden;background:var(--paper-2)}
   .portrait img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 38%}
   .corner{position:absolute;z-index:2;writing-mode:vertical-rl;text-orientation:sideways;
-    font-family:var(--kor);font-size:.8125rem;font-weight:300;letter-spacing:.22em;color:var(--gray);
-    text-transform:uppercase;line-height:1}
-  .corner i{font-family:var(--display);font-style:italic;font-size:.9375rem;letter-spacing:.04em;text-transform:none;color:var(--taupe);margin-top:.55rem;display:block}
+    font-family:var(--kor);font-size:.8125rem;font-weight:300;letter-spacing:.18em;color:var(--gray);line-height:1;white-space:nowrap}
+  .corner i{display:block;font-family:var(--display);font-style:italic;font-size:.9375rem;letter-spacing:.02em;color:var(--taupe)}
   @supports not (text-orientation:sideways){.corner{writing-mode:vertical-rl;text-orientation:mixed}}
-  .corner--tl{top:1.9rem;left:1.05rem}
-  .corner--tr{top:1.9rem;right:1.05rem}
-  .corner--bl{bottom:1.9rem;left:1.05rem}
-  .corner--br{bottom:1.9rem;right:1.05rem}
-  .cover__foot{margin:1.9rem auto 0;text-align:center;width:100%;max-width:var(--maxw);padding:0 var(--pad)}
+  .corner--tl{top:.15rem;left:.45rem}
+  .corner--tr{top:.15rem;right:.45rem;text-align:right}
+  .corner--bl{bottom:.15rem;left:.45rem}
+  .corner--br{bottom:.15rem;right:.45rem;text-align:right}
+  .cover__foot{margin:1.7rem auto 0;text-align:center;width:100%;max-width:var(--maxw);padding:0 var(--pad)}
   .cover__line{margin:0;font-family:var(--kor);font-size:.8125rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gray)}
-  .cover__sub{margin:.55rem 0 0;font-family:var(--display);font-style:italic;font-size:1rem;color:var(--taupe);letter-spacing:.02em}
-  .cue{display:inline-flex;flex-direction:column;align-items:center;gap:.5rem;margin-top:1.7rem;
+  .cover__sub{margin:.5rem 0 0;font-family:var(--display);font-style:italic;font-size:1.0625rem;color:var(--taupe);letter-spacing:.02em}
+  .cover__date{margin:.45rem 0 0;font-family:var(--kor);font-size:.8125rem;letter-spacing:.16em;color:var(--ink-2)}
+  .cue{display:inline-flex;flex-direction:column;align-items:center;gap:.45rem;margin-top:1.35rem;
     font-family:var(--kor);font-size:.8125rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-2)}
-  .cue i{display:block;width:1px;height:34px;background:linear-gradient(180deg,var(--ink-2),var(--line));animation:cue 2.6s var(--ease) infinite}
+  .cue i{display:block;width:1px;height:30px;background:linear-gradient(180deg,var(--ink-2),var(--line));animation:cue 2.6s var(--ease) infinite}
   @keyframes cue{0%,100%{transform:scaleY(.4);opacity:.5}50%{transform:scaleY(1);opacity:1}}
 
   /* ═════ SECTIONS ═════ */
@@ -275,18 +277,21 @@
 <!-- ═════ COVER : 네 모서리 세로 레터링 ═════ -->
 <header class="cover">
   <div class="cover__inner">
-    <span class="corner corner--tl">이종완<i>Jongwan</i></span>
-    <span class="corner corner--tr">배현아<i>Hyunah</i></span>
-    <figure class="portrait">
-      <img src="../invite-v5/images/g06.jpg" alt="따뜻한 조명 아래에서 반지를 보여 주는 두 사람" fetchpriority="high">
-    </figure>
-    <span class="corner corner--bl">2027. 03. 06. 오후 2시</span>
-    <span class="corner corner--br">노비아갈라 전자관 벨라지오홀</span>
+    <div class="cover__frame">
+      <figure class="portrait">
+        <img src="../invite-v5/images/g06.jpg" alt="따뜻한 조명 아래에서 반지를 보여 주는 두 사람" fetchpriority="high">
+      </figure>
+      <span class="corner corner--tl">이종완<i>Jongwan</i></span>
+      <span class="corner corner--tr">배현아<i>Hyunah</i></span>
+      <span class="corner corner--bl">2027. 03. 06. 오후 2시<i>Sat 2 PM</i></span>
+      <span class="corner corner--br">노비아갈라 전자관 벨라지오홀</span>
+    </div>
   </div>
 
   <div class="cover__foot">
     <p class="cover__line">We are getting married</p>
     <p class="cover__sub">이종완 · 배현아</p>
+    <p class="cover__date">2027. 03. 06 SAT · 오후 2시 · 벨라지오홀</p>
     <a class="cue" href="#invitation">Invitation<i aria-hidden="true"></i></a>
   </div>
 </header>
