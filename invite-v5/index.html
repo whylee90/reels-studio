@@ -135,14 +135,14 @@
   .cal__d--on{background:var(--orange);color:#fff;font-weight:600;line-height:2.15;box-shadow:0 2px 10px rgba(255,90,31,.32)}
   .cal__d--out{color:#C9C0B4}
   .cal__cap{margin:.75rem 0 0;text-align:center;font-size:.8125rem;color:var(--gray);letter-spacing:.01em}
-  .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;margin-top:1.7rem}
+  .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:1.7rem}
   .act{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.85rem;
-    padding:.55rem 1.15rem;border:1px solid var(--ink);border-radius:2px;background:transparent;
-    font-family:var(--sans);font-size:.875rem;letter-spacing:.06em;color:var(--ink);transition:background .18s,color .18s}
+    padding:.5rem .3rem;border:1px solid var(--ink);border-radius:2px;background:transparent;
+    font-family:var(--sans);font-size:.8125rem;letter-spacing:.03em;color:var(--ink);transition:background .18s,color .18s}
   .act:hover,.act:active{background:var(--ink);color:var(--paper)}
   .act--fill{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .act--fill:hover,.act--fill:active{background:var(--orange);border-color:var(--orange);color:#fff}
-  .act svg{width:1.05rem;height:1.05rem;flex:none}
+  .act svg{width:.95rem;height:.95rem;flex:none}
 
   /* 03 film gallery */
   .film-wrap{margin:1.9rem calc(var(--pad) * -1) 0;background:var(--night);padding:1.35rem 0 1.1rem;position:relative;overflow:hidden}
@@ -380,9 +380,9 @@
     <div class="acts">
       <button class="act act--fill" type="button" data-ics>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-        캘린더에 저장
+        캘린더 저장
       </button>
-      <button class="act" type="button" data-big aria-pressed="false">큰 글씨 보기</button>
+      <button class="act" type="button" data-big aria-pressed="false">큰 글씨</button>
       <a class="act" href="#location">오시는 길</a>
     </div>
   </section>
@@ -509,7 +509,7 @@
 
     <div class="rsvp">
       <p class="rsvp__kicker">Reply</p>
-      <p class="body">자리에 함께해 주실 수 있는지 미리 알려 주시면<br>좌석과 식사 준비에 큰 도움이 됩니다.</p>
+      <p class="body">자리에 함께해 주실 수 있는지 미리 알려 주시면 좌석과 식사 준비에 큰 도움이 됩니다.</p>
       <button class="rsvp__btn" type="button" data-rsvp-open>
         참석 여부 전하기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
