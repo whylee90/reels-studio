@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="이종완 · 배현아 — 2027. 03. 06. 초대장">
 <meta property="og:description" content="2027. 03. 06. SAT 14:00 · 대구 노비아갈라 전자관 벨라지오홀">
-<meta property="og:image" content="../invite-v5/images/g03.jpg">
+<meta property="og:image" content="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&family=Great+Vibes&family=Archivo:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -85,16 +85,17 @@
   .env-head p{margin:0;white-space:nowrap;font-family:var(--sans);font-size:.8125rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-ink)}
   .env-head p:last-child{letter-spacing:.14em;color:var(--gray)}
   /* 봉투 플랩: 삼각 접힘 헤어라인 + 버건디 실링왁스 인장 */
-  .env-flap{position:relative;height:5rem;margin-top:.5rem}
+  .env-flap{position:relative;z-index:3;height:4.6rem;margin:.5rem 0 -4.6rem;pointer-events:none}
   .env-flap__lines{position:absolute;inset:0;width:100%;height:100%;color:var(--gold);overflow:visible}
-  .env-flap__lines path{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;stroke-opacity:.66}
-  .env-flap__lines path.env-flap__shade{stroke:rgba(120,96,58,.22)}
-  .env-flap__seal{position:absolute;left:50%;bottom:-1.2rem;transform:translateX(-50%);width:3.55rem;height:3.55rem;z-index:4}
-  .letter-card{position:relative;z-index:2;margin:-.7rem 0 1rem;padding:3.15rem .6rem 1.15rem;
+  .env-flap__lines path{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;stroke-opacity:.7}
+  .env-flap__lines path.env-flap__fill{fill:rgba(231,220,202,.5);stroke:none}
+  .env-flap__lines path.env-flap__shade{stroke:rgba(120,96,58,.26)}
+  .env-flap__seal{position:absolute;left:50%;bottom:-1rem;transform:translateX(-50%);width:3.25rem;height:3.25rem;z-index:4}
+  .letter-card{position:relative;z-index:2;margin:0 0 1rem;padding:5.9rem .6rem 1.15rem;
     background:var(--paper-3);border:1px solid var(--line);
     box-shadow:0 .9rem 1.9rem rgba(78,58,34,.09),0 .1rem .2rem rgba(78,58,34,.05)}
-  .letter-card__win{position:relative;overflow:hidden;background:#EDE7DB;border:1px solid rgba(176,143,85,.45);height:clamp(15.5rem,41svh,21rem)}
-  .letter-card__win img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+  .letter-card__win{position:relative;overflow:hidden;background:#EDE7DB;border:1px solid rgba(176,143,85,.45);height:clamp(15.5rem,40svh,21rem)}
+  .letter-card__win img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
   .letter-card__body{margin:0;padding:1.05rem .3rem .05rem;text-align:center}
   .letter-card__eyebrow{margin:0;font-family:var(--sans);font-size:.8125rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-ink)}
   .letter-card__names{margin:.3rem 0 0;font-family:var(--serif);font-weight:400;font-size:1.55rem;letter-spacing:.15em;line-height:1.45;color:var(--ink)}
@@ -318,8 +319,9 @@
 
     <div class="env-flap" aria-hidden="true">
       <svg class="env-flap__lines" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-        <path d="M0 2 L50 100 L100 2"/>
-        <path class="env-flap__shade" d="M0 2 L50 100"/>
+        <path class="env-flap__fill" d="M0 3 L50 100 L100 3 Z"/>
+        <path d="M0 3 L50 100 L100 3"/>
+        <path class="env-flap__shade" d="M0 3 L50 100"/>
       </svg>
       <svg class="env-flap__seal" viewBox="0 0 120 120" role="img" aria-label="J &amp; H 실링왁스 인장">
         <defs>
@@ -342,15 +344,15 @@
         <circle cx="60" cy="60" r="38.5" fill="none" stroke="#3A0F12" stroke-opacity="0.45" stroke-width="1.6"/>
         <circle cx="60" cy="60" r="36.4" fill="none" stroke="#F6E6DA" stroke-opacity="0.3" stroke-width="0.9"/>
         <g filter="url(#waxInk)">
-          <text x="60" y="65.2" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="27" letter-spacing="0.4" fill="#6B2026" fill-opacity="0.55">J&amp;H</text>
-          <text x="60" y="64" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="27" letter-spacing="0.4" fill="#F3DFD2" fill-opacity="0.92">J&amp;H</text>
+          <text x="60" y="67" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="31" letter-spacing="0.2" fill="#6B2026" fill-opacity="0.55">J&amp;H</text>
+          <text x="60" y="65.6" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="31" letter-spacing="0.2" fill="#F9EBDF" fill-opacity="0.95">J&amp;H</text>
         </g>
       </svg>
     </div>
 
     <figure class="letter-card">
       <div class="letter-card__win">
-        <img src="../invite-v5/images/g03.jpg" alt="푸른 잔디밭에서 꽃다발을 들고 마주 보고 웃는 두 사람" fetchpriority="high">
+        <img src="images/cover.jpg" alt="푸른 잔디밭에서 꽃다발을 들고 마주 보고 웃는 두 사람" fetchpriority="high">
       </div>
       <figcaption class="letter-card__body">
         <p class="letter-card__eyebrow">Together with</p>
